@@ -188,7 +188,7 @@ export function DashboardLayout({
             </button>
             <span>Estatísticas</span>
             <ChevronRight size={13} aria-hidden="true" />
-            <strong>{pageTitles[page]}</strong>
+            <strong>{authenticated ? pageTitles[page] : 'Acesso ao painel'}</strong>
           </div>
           <div className="topbar-actions">
             <span className="environment-badge">Demonstrativo</span>
@@ -226,9 +226,14 @@ export function DashboardLayout({
                 <LogOut size={17} />
               </button>
             ) : (
-              <span className="account-lock" role="img" aria-label="Acesso restrito">
-                <LockKeyhole size={17} />
-              </span>
+              <button
+                type="button"
+                className="button primary header-login"
+                onClick={() => document.getElementById('login-email')?.focus()}
+              >
+                <LockKeyhole size={15} aria-hidden="true" />
+                Entrar
+              </button>
             )}
           </div>
         </header>

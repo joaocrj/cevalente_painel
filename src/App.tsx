@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { DashboardLayout, type Page } from './layouts/DashboardLayout'
 import { Dashboard } from './pages/Dashboard'
 import { useAuth } from './hooks/useAuth'
+import { Login } from './pages/Login'
 
 function currentPage(): Page {
   const hash = window.location.hash.slice(1)
@@ -20,7 +21,7 @@ export default function App() {
   }, [])
   return (
     <DashboardLayout page={page} onNavigate={setPage} authenticated={!!session}>
-      <Dashboard session={session} page={page} />
+      {session ? <Dashboard session={session} page={page} /> : <Login />}
     </DashboardLayout>
   )
 }

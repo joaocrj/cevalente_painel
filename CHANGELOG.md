@@ -1,5 +1,12 @@
 # Changelog
 
+## Correção de acesso na interface — 2026-12-10
+
+- Login exibido diretamente ao abrir qualquer rota sem sessão, com e-mail, senha e botão de entrada visíveis na primeira tela em desktop e celular.
+- Botão Entrar no cabeçalho leva o foco ao formulário; login deixou de depender da área do gráfico e da rolagem da Visão Geral.
+- Mensagens específicas para credenciais inválidas, confirmação de e-mail pendente e limite de tentativas.
+- Proteção antes da renderização dos indicadores; logout retorna à tela de acesso. Nenhuma alteração de permissões ou coleta.
+
 ## Atualização de acesso — 2026-12-10
 
 - Confirmada ativação do e-mail e verificados login com senha e leitura mínima de dados sob RLS; sessão de teste encerrada. Redirecionamento recebido para a porta 3000 não corresponde ao endereço local do painel na porta 5173.

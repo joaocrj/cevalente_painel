@@ -10,4 +10,6 @@ Desktop: lateral fixa de 232 px, quatro KPIs, gráfico largo e dois módulos inf
 
 Estados explícitos de foco, hover, disabled, vazio, erro, carregamento e dados antigos. Skeleton respeita prefers-reduced-motion. Ajuda contextual acessível por foco e hover. Tabela oferece alternativa ao gráfico; botões de séries usam aria-pressed. Sidebar usa aria-current. Sem gráfico decorativo que pareça dado real antes do login.
 
+Entrada sem sessão: painel central de login com e-mail e senha sempre visíveis e botão de envio dentro da primeira viewport. Não colocar a única entrada de autenticação abaixo dos KPIs ou dentro do histórico. O dashboard só aparece após login. A tela segue os mesmos tokens e funciona em todas as rotas locais.
+
 Auditoria automática WCAG 2 A/AA e 2.1 AA nos layouts desktop e mobile; não substitui homologação manual com leitores de tela.

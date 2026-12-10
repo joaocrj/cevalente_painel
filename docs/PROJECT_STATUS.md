@@ -1,12 +1,16 @@
 # Estado do projeto — 10/12/2026
 
-Implementação local pronta para revisão, com integração de leitura preparada para uma conta autorizada. Não considerar homologação autenticada ou hospedagem concluídas.
+Implementação local pronta para revisão, com login visível desde a primeira tela e fluxo autenticado verificado em desktop e celular. Homologação integral dos indicadores e hospedagem protegida continuam pendentes.
 
 Branch: feature/dashboard-demo. Base anterior à implementação: 96c224b (documentação inicial; remoto originalmente vazio). Último commit relevante de implementação: c6f4fb4. [PR #1 em rascunho](https://github.com/joaocrj/cevalente_painel/pull/1), enviado ao repositório existente, sem merge. Main contém apenas a documentação inicial; aplicação permanece na branch de desenvolvimento.
 
 Concluído: diagnóstico real de schema/RLS/índices/funções; fundação; cliente de leitura; autenticação nativa; KPIs e agregação; filtros temporais; histórico e ranking; interface responsiva; documentação; configuração Vercel; testes críticos.
 
-Evidências locais: TypeScript aprovado; ESLint aprovado após correção; 26 testes Vitest aprovados em 5 arquivos; 4 testes Playwright aprovados em Chrome desktop 1440×1000 e mobile 390×664; axe sem violações nos critérios executados; build de produção aprovado; npm audit com zero vulnerabilidades. Capturas sem login verificadas em artifacts, não versionadas.
+Evidências locais: TypeScript, ESLint e build aprovados; 26 testes Vitest em 5 arquivos e 6 testes Playwright desktop/mobile aprovados, incluindo axe. Capturas de login sem credenciais verificadas em artifacts, não versionadas. Auditoria de dependências anterior sem vulnerabilidades; nenhuma dependência alterada nesta correção.
+
+Correção de acesso: antes, o formulário ficava recolhido na área do gráfico, abaixo da primeira viewport e ausente das demais rotas. Agora App exibe Login em qualquer rota sem sessão, com campos e envio visíveis sem rolagem. Após entrar, monta o dashboard. O cabeçalho tem Entrar, com foco no e-mail. Mensagens de falha de autenticação são específicas.
+
+Teste real pela interface, com a conta autorizada em Chrome desktop 1440×800 e mobile 390×664: login, indicadores reais, gráfico SVG, ranking, tabela diária e logout aprovados; sem overflow, erros JavaScript ou métodos de escrita nas requisições analíticas. Sessões encerradas. Credenciais, tokens, capturas autenticadas e valores corporativos não foram gravados nos testes ou repositório.
 
 Segurança: acesso anônimo à tabela recusado com HTTP 401 em teste GET. .env.local e .agents ignorados pelo Git. Varredura de padrões de chaves secretas/JWT/tokens GitHub nos arquivos publicáveis sem ocorrências. Nenhuma escrita em dados analíticos. Nenhum mock, snapshot ou fixture é fonte alternativa no runtime.
 

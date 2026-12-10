@@ -22,6 +22,8 @@ npm run dev
 
 Configure URL e chave **publicável** do projeto existente em `.env.local`. Nunca use `service_role` ou chave secreta. O login usa uma conta Supabase existente; um administrador precisa incluí-la na lista privada de autorização. O painel não cria usuários nem concede acesso.
 
+Ao abrir http://127.0.0.1:5173, os campos de e-mail e senha aparecem diretamente. Entre com uma conta confirmada e autorizada para carregar os indicadores; não é necessário localizar o formulário dentro do gráfico. Sair retorna à tela de acesso. A sessão é mantida somente em memória e termina ao recarregar a página.
+
 ```sh
 npm run lint
 npm run typecheck

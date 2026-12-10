@@ -9,14 +9,16 @@ Executar npm ci, npm run typecheck, npm run lint, npm test e npm run build. Play
 - Serviço: mais de uma página, contagem exata, truncamento, alteração de contagem, resposta ambígua sob RLS, falha de conexão e permissão.
 - Segurança: bloqueio de métodos de escrita, RPC de ingestão, tabela de IPs e destinos externos. GET permitido preservado.
 - Componentes: sem zero antes de login, sem totais com acesso não comprovado, zero real em período sem registros e razão indisponível.
-- Browser desktop/mobile: filtros, formulário customizado, explicação dos dados, abas, login sem enviar credenciais, configurações, histórico da navegação, ausência de overflow e ausência de chamadas REST antes da autenticação.
+- Regressão atual em browser desktop/mobile: formulário e envio visíveis na primeira viewport em qualquer rota, ação Entrar com foco no e-mail, navegação móvel por teclado, erro de credenciais via resposta isolada de teste, ausência de overflow e ausência de consultas analíticas antes da autenticação. Filtros/abas/configurações também foram testados na implementação inicial; dados e fórmulas permanecem cobertos pelos testes isolados.
 - Axe WCAG 2 A/AA e 2.1 AA em desktop/mobile.
 
 Fixtures isoladas ficam somente em tests; não são importadas por src, não entram no build e não são inseridas no banco. Não existe captura de dados corporativos no repositório. Capturas de tela sem login são locais em artifacts, ignoradas pelo Git.
 
 ## Evidências e limites
 
-Execução final: 26 testes Vitest em 5 arquivos e 4 testes Playwright aprovados; TypeScript, ESLint e build aprovados; npm audit sem vulnerabilidades. GET anônimo à tabela recusado com HTTP 401. Resultados e commit registrados em PROJECT_STATUS. Inspeção SQL confirmou integridade das identidades, timestamps e recebimento dos registros disponíveis sem publicar números corporativos. Build/tipos/testes não equivalem à homologação autenticada.
+Na correção de acesso: 26 testes Vitest em 5 arquivos; 6 regressões Playwright (3 cenários × desktop/mobile); TypeScript, ESLint e build. Nenhuma dependência alterada; auditoria anterior sem vulnerabilidades. GET anônimo à tabela recusado com HTTP 401 na implementação inicial. Resultados registrados em PROJECT_STATUS. Build/tipos/testes isolados não substituem validação real.
+
+Validação real adicional: login pela interface com a conta autorizada, indicadores, gráfico, ranking, tabela e logout passaram em desktop e mobile. Sem erros JavaScript, overflow ou escrita analítica. Execução efêmera sem traces, capturas autenticadas ou credenciais em arquivos. Os testes versionados não contêm contas reais nem consultam dados corporativos.
 
 Autenticação real verificada: após confirmação por e-mail, login com senha retornou sessão válida e uma consulta mínima de pageviews sob RLS encontrou registros visíveis. Sessão de teste encerrada, sem tokens ou valores corporativos nos logs. A página de destino incorreta em localhost:3000 não impediu a confirmação no servidor; acesso ao painel deve ocorrer diretamente em http://127.0.0.1:5173. Confronto completo dos KPIs com SQL do mesmo período continua pendente. Não foram usados privilégios administrativos para alimentar o frontend.
 

@@ -1,10 +1,9 @@
 import { lazy, Suspense, useState } from 'react'
-import { BarChart3, ChartNoAxesCombined, Table2 } from 'lucide-react'
+import { BarChart3, ChartNoAxesCombined, LockKeyhole, Table2 } from 'lucide-react'
 import type { Analytics } from '../../types/analytics'
 import { formatDay, formatNumber } from '../../utils/dates'
 import { EmptyState } from '../ui/EmptyState'
 import { Info } from '../ui/Info'
-import { LoginForm } from './LoginForm'
 
 const ChartCanvas = lazy(() => import('./ChartCanvas'))
 
@@ -70,7 +69,11 @@ export function TrafficChart({
       )}
       <div className="chart-body">
         {!authenticated ? (
-          <LoginForm />
+          <EmptyState
+            icon={LockKeyhole}
+            title="Acesso autenticado necessário"
+            description="Entre no painel para consultar as estatísticas do site."
+          />
         ) : loading && !data ? (
           <div className="chart-loading" role="status">
             <div className="skeleton" />
