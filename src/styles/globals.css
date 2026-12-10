@@ -1118,10 +1118,10 @@ input::placeholder {
   width: 7px;
   height: 7px;
   border-radius: 2px;
-  background: #4879e7;
+  background: #557feb;
 }
 .series-dot.visitors {
-  background: #1b3b70;
+  background: #163681;
 }
 .series-dot.muted {
   background: #c9d3e2;

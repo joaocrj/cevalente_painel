@@ -8,6 +8,8 @@ Concluído: diagnóstico real de schema/RLS/índices/funções; fundação; clie
 
 Identidade visual atualizada: logo original fornecida em public/logo-valente-br-01.png aplicada no topo da sidebar, preservando transparência, proporção e subtítulo. Renderização verificada em desktop e menu mobile aberto, sem cortes; asset incluído no build. Lint, TypeScript e build aprovados. Nenhuma alteração de autenticação, consultas ou coleta nessa mudança visual.
 
+Gráfico ajustado à referência: colunas sobrepostas, azul-claro ao fundo e azul-escuro centralizado com 62% da largura, topos retos e mesma base/escala vertical. Ordem das camadas fixada para preservar a sobreposição após alternar a legenda. Verificação com dados reais em desktop e mobile confirmou alinhamento, proporção, ordem visual, tooltip com ambas as séries e alternância funcional, sem erros JavaScript. Capturas autenticadas de revisão ficam apenas em artifacts ignorado pelo Git; nenhuma métrica foi versionada. Dados, filtros e cálculos não foram alterados.
+
 Evidências locais: TypeScript, ESLint e build aprovados; 26 testes Vitest em 5 arquivos e 6 testes Playwright desktop/mobile aprovados, incluindo axe. Capturas de login sem credenciais verificadas em artifacts, não versionadas. Auditoria de dependências anterior sem vulnerabilidades; nenhuma dependência alterada nesta correção.
 
 Correção de acesso: antes, o formulário ficava recolhido na área do gráfico, abaixo da primeira viewport e ausente das demais rotas. Agora App exibe Login em qualquer rota sem sessão, com campos e envio visíveis sem rolagem. Após entrar, monta o dashboard. O cabeçalho tem Entrar, com foco no e-mail. Mensagens de falha de autenticação são específicas.

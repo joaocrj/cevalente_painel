@@ -2,7 +2,9 @@
 
 Referência: distribuição e proposta das imagens fornecidas. O visual usa navegação lateral azul profundo, área de trabalho clara, cards de borda discreta e hierarquia orientada à consulta. Não copia números ou nomes das imagens.
 
-Tokens centralizados em src/styles/globals.css, bloco @theme. Azul institucional de interface #173864 (não declarado como cor oficial da marca), ação #315fc9, barras #4879e7 e #1b3b70, fundo #f6f8fb, texto principal #24334a, texto secundário #607087 e borda #e4e9f0. Positivo verde, negativo vermelho, neutro cinza somente quando sustentados pelo cálculo.
+Tokens centralizados em src/styles/globals.css, bloco @theme. Azul institucional de interface #173864 (não declarado como cor oficial da marca), ação #315fc9, barras #557feb e #163681, fundo #f6f8fb, texto principal #24334a, texto secundário #607087 e borda #e4e9f0. Positivo verde, negativo vermelho, neutro cinza somente quando sustentados pelo cálculo.
+
+Colunas do histórico sobrepostas conforme referência: visualizações em azul-claro ao fundo; visitantes em azul-escuro à frente, centralizados com 62% da largura externa. Topos retos, base e escala vertical compartilhadas. Largura externa responsiva limitada a 56 px; os dois eixos categóricos coincidentes evitam soma ou empilhamento dos valores. Séries, tooltip e tabela mantêm os dados reais.
 
 Inter local, pesos 400/500/600/700, subconjunto latino. Números tabulares. Títulos principais com tracking discreto; indicadores com destaque próprio. Ritmo de espaços baseado em 4/8/12/16/24/32. Cards com bordas e raios 11–12 px; controles 6–7 px. Sem gradientes decorativos ou imagens desnecessárias. Logo fornecida pelo usuário: public/logo-valente-br-01.png (350×72, branca com transparência). Aplicada no topo da sidebar sobre o azul, sem filtros, recortes ou distorção, com alt CE-VALENTE e largura máxima de 174 px. Subtítulo do painel preservado.
 

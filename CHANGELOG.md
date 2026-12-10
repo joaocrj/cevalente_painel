@@ -1,5 +1,10 @@
 # Changelog
 
+## Aparência do gráfico — 2026-12-10
+
+- Colunas sobrepostas com azul-claro ao fundo e azul-escuro mais estreito e centralizado à frente, com topos retos e mesma base, conforme referência fornecida.
+- Dados, filtros e cálculos preservados; legenda acompanha as cores das séries.
+
 ## Identidade visual — 2026-12-10
 
 - Aplicada a logo branca/transparente fornecida pelo usuário no topo do menu lateral, com proporções originais e texto alternativo; subtítulo do painel preservado.
