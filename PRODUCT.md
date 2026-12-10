@@ -24,7 +24,7 @@ Leitura exclusiva; nenhuma alteração de banco, alimentação ou autenticação
 
 ## Brand Commitments
 
-Nome CE-VALENTE. Conforme briefing: estética corporativa minimalista, fundo claro, azul/branco/cinza, cards discretos, tipografia Inter, menu lateral compacto, filtros e gráfico de barras inspirados nas imagens. Logotipo institucional não fornecido; usar identificação tipográfica, sem inventar símbolo institucional.
+Nome CE-VALENTE. Conforme briefing: estética corporativa minimalista, fundo claro, azul/branco/cinza, cards discretos, tipografia Inter, menu lateral compacto, filtros e gráfico de barras inspirados nas imagens. Logo fornecida pelo usuário em public/logo-valente-br-01.png: preservar o original branco com transparência e suas proporções no topo do menu lateral.
 
 ## Evidence on Hand
 

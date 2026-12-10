@@ -1,0 +1,41 @@
+# Estado do projeto — 10/12/2026
+
+Implementação local pronta para revisão, com login visível desde a primeira tela e fluxo autenticado verificado em desktop e celular. Homologação integral dos indicadores e hospedagem protegida continuam pendentes.
+
+Branch: feature/dashboard-demo. Base anterior à implementação: 96c224b (documentação inicial; remoto originalmente vazio). Último commit relevante de implementação: c6f4fb4. [PR #1 em rascunho](https://github.com/joaocrj/cevalente_painel/pull/1), enviado ao repositório existente, sem merge. Main contém apenas a documentação inicial; aplicação permanece na branch de desenvolvimento.
+
+Concluído: diagnóstico real de schema/RLS/índices/funções; fundação; cliente de leitura; autenticação nativa; KPIs e agregação; filtros temporais; histórico e ranking; interface responsiva; documentação; configuração Vercel; testes críticos.
+
+Identidade visual atualizada: logo original fornecida em public/logo-valente-br-01.png aplicada no topo da sidebar, preservando transparência e proporção. O subtítulo redundante foi removido e os textos da sidebar foram ampliados para melhorar a leitura em desktop, tablet e menu mobile. Asset incluído no build. Lint, TypeScript, testes e build aprovados. Nenhuma alteração de autenticação, consultas ou coleta nessa mudança visual.
+
+Gráfico ajustado à referência: colunas sobrepostas, azul-claro ao fundo e azul-escuro centralizado com 62% da largura, topos retos e mesma base/escala vertical. Ordem das camadas fixada para preservar a sobreposição após alternar a legenda. Verificação com dados reais em desktop e mobile confirmou alinhamento, proporção, ordem visual, tooltip com ambas as séries e alternância funcional, sem erros JavaScript. Capturas autenticadas de revisão ficam apenas em artifacts ignorado pelo Git; nenhuma métrica foi versionada. Dados, filtros e cálculos não foram alterados.
+
+Evidências locais: TypeScript, ESLint e build aprovados; 26 testes Vitest em 5 arquivos e 6 testes Playwright desktop/mobile aprovados, incluindo axe. Capturas de login sem credenciais verificadas em artifacts, não versionadas. Auditoria de dependências anterior sem vulnerabilidades; nenhuma dependência alterada nesta correção.
+
+Correção de acesso: antes, o formulário ficava recolhido na área do gráfico, abaixo da primeira viewport e ausente das demais rotas. Agora App exibe Login em qualquer rota sem sessão, com campos e envio visíveis sem rolagem. Após entrar, monta o dashboard. O cabeçalho tem Entrar, com foco no e-mail. Mensagens de falha de autenticação são específicas.
+
+Teste real pela interface, com a conta autorizada em Chrome desktop 1440×800 e mobile 390×664: login, indicadores reais, gráfico SVG, ranking, tabela diária e logout aprovados; sem overflow, erros JavaScript ou métodos de escrita nas requisições analíticas. Sessões encerradas. Credenciais, tokens, capturas autenticadas e valores corporativos não foram gravados nos testes ou repositório.
+
+Segurança: acesso anônimo à tabela recusado com HTTP 401 em teste GET. .env.local e .agents ignorados pelo Git. Varredura de padrões de chaves secretas/JWT/tokens GitHub nos arquivos publicáveis sem ocorrências. Nenhuma escrita em dados analíticos. Nenhum mock, snapshot ou fixture é fonte alternativa no runtime.
+
+Atualização autorizada de autenticação: em solicitação posterior, o usuário autorizou criar uma conta de acesso com senha provisória e liberar a leitura do painel. Conta criada pela API nativa de cadastro e incluída na lista privada existente. Identidade e senha não são versionadas. Nenhuma alteração de RLS, GRANTs, schema ou ingestão.
+
+Ativação confirmada: após o clique no e-mail, email_confirmed_at foi preenchido. O redirecionamento recebido apontou para localhost:3000, mas o painel local atende em http://127.0.0.1:5173. A confirmação no Supabase foi concluída antes desse redirecionamento. Login nativo com senha e consulta mínima de pageviews sob a sessão do usuário foram aprovados; a sessão de teste foi encerrada, sem expor tokens ou dados. Não é necessário reutilizar o link nem copiar access_token.
+
+Verificação SQL comprovou inclusão na lista e ausência de permissão authenticated para INSERT/UPDATE/DELETE de pageviews ou execução da função de ingestão. Nenhum trigger customizado em auth.users. Homologação completa dos indicadores continua pendente; autenticação e leitura real já estão verificadas.
+
+Bloqueio de publicação: sem acesso Vercel disponível para confirmar Deployment Protection. Não houve deploy público ou protegido; não houve merge na main. Configuração e rollback documentados em DEPLOYMENT.
+
+Decisões: dados confirmados em pageviews, únicos distintos do período, sessões com páginas iniciadas no recorte, comparação conservadora, ausência explícita de campos não disponíveis, paginação com contagem exata e limite. Consultas REST não têm snapshot transacional; completude da coleta não é garantida pelo esquema.
+
+Ambiente local respondeu HTTP 200 em http://127.0.0.1:5173 na entrega. Para reiniciar, usar npm run dev. .env.local foi configurado apenas localmente com chave publicável e continua fora do versionamento.
+
+Próximo passo: entrar diretamente no endereço do painel e homologar os indicadores; substituir a senha provisória por uma senha forte pelo procedimento nativo. Antes de futuros convites ou recuperação de senha, alinhar Site URL e Redirect URLs ao endereço aprovado do painel (local e depois Preview/produção), sem alterar ingestão. Depois, revisar o PR e executar Preview com proteção comprovada.
+
+Solicitação de deploy em 10/12/2026: Vercel Authentication está habilitada em Standard Protection, exigindo usuário Vercel membro da equipe. Sem exceções de proteção ou links compartilháveis ativos. O Preview `feature/dashboard-demo` no commit `db90ab4` ficou Ready; requisição HTTP sem cookies recebeu 302 para SSO. Proteção anônima do Preview comprovada. `main` atualiza produção. Clone sem `.vercel` e sem CLI Vercel. Lint, typecheck, 29 testes Vitest e build passaram nesta preparação.
+
+Cobertura de páginas revisada em 10/12/2026: a consulta não filtra caminhos e a agregação inclui todos os registros confirmados visíveis no período. A seção Conteúdos agora exibe a lista completa por padrão, com o título Todas as páginas; a visão geral preserva o resumo expansível. Testes isolados cobrem caminhos além da quinta posição, caminhos futuros sem catálogo no frontend e os exemplos `/oria-stay/` e `/gloria-delart/` em um segundo lote de leitura.
+
+Limite da coleta confirmado por SELECT nos constraints existentes: o banco aceita somente `/`, `/politica-de-privacidade/`, `/venda-seu-terreno/`, `/oria-stay/` e `/gloria-delart/`. Os dois empreendimentos possuem registros confirmados na fonte; nenhum volume foi documentado. Isso não comprova coleta de todas as páginas publicadas no site, nem acesso sob a sessão de cada leitor. Novos caminhos fora da lista dependem de mudança autorizada na coleta/banco. Nenhuma estrutura, permissão ou dado foi alterado. Páginas sem registros no período não são inventadas nem recebem zero presumido.
+
+Validação desta cobertura: ESLint, TypeScript, 29 testes Vitest, build e 8 cenários Playwright desktop/mobile aprovados, incluindo Axe na listagem completa. A revisão visual usou somente respostas sintéticas interceptadas nos testes, sem contas ou dados reais. Capturas isoladas ficam em artifacts ignorado pelo Git. Diagnóstico administrativo e teste de interface isolado não substituem homologação da coleta do site e dos indicadores sob RLS.
