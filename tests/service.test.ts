@@ -34,13 +34,30 @@ describe('leitura completa e segura', () => {
     ]
   })
   it('lê além de uma página e confirma a contagem exata', async () => {
-    const rows = Array.from({ length: 501 }, (_, i) => row(String(i), '2026-12-09T12:00:00Z'))
+    const rows = Array.from({ length: 502 }, (_, i) =>
+      row(
+        String(i),
+        '2026-12-09T12:00:00Z',
+        'visitor-a',
+        'session-a',
+        i === 500 ? '/oria-stay/' : i === 501 ? '/gloria-delart/' : '/fixture/',
+      ),
+    )
     fixture.responses.push(
-      { data: rows.slice(0, 500), count: 501, error: null },
-      { data: rows.slice(500), count: 501, error: null },
+      { data: rows.slice(0, 500), count: 502, error: null },
+      { data: rows.slice(500), count: 502, error: null },
     )
     const result = await loadAnalytics(period, new AbortController().signal)
-    expect(result.totals.views).toBe(501)
+    expect(result.totals.views).toBe(502)
+    expect(result.ranking.map((page) => page.path)).toEqual(
+      expect.arrayContaining(['/fixture/', '/oria-stay/', '/gloria-delart/']),
+    )
+    expect(fixture.calls.filter((call) => call.method === 'eq').map((call) => call.args)).toEqual([
+      ['pageview_received', true],
+      ['pageview_received', true],
+      ['pageview_received', true],
+      ['pageview_received', true],
+    ])
     expect(
       fixture.calls.filter((call) => call.method === 'range').map((call) => call.args),
     ).toEqual([

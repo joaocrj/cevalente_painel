@@ -1,9 +1,11 @@
 import '@testing-library/jest-dom/vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { KpiCards } from '../src/components/dashboard/KpiCards'
+import { ContentRanking } from '../src/components/dashboard/ContentRanking'
 import { aggregate } from '../src/utils/analytics'
 import { getPeriod } from '../src/utils/dates'
+import { row } from './fixtures'
 
 afterEach(cleanup)
 describe('zero e indisponibilidade', () => {
@@ -38,5 +40,35 @@ describe('zero e indisponibilidade', () => {
     render(<KpiCards data={aggregate([], period, metadata)} loading={false} authenticated />)
     expect(screen.getAllByText('0')).toHaveLength(3)
     expect(screen.getAllByLabelText('Indicador indisponível')).toHaveLength(1)
+  })
+  const paths = [
+    '/fixture-a/',
+    '/fixture-b/',
+    '/fixture-c/',
+    '/fixture-d/',
+    '/fixture-e/',
+    '/gloria-delart/',
+    '/oria-stay/',
+  ]
+  const rankingData = aggregate(
+    paths.map((path, index) =>
+      row(String(index), '2026-12-09T12:00:00Z', 'visitor-a', 'session-a', path),
+    ),
+    period,
+    metadata,
+  )
+  it('mostra todas as páginas em Conteúdos, inclusive depois da quinta posição', () => {
+    render(<ContentRanking data={rankingData} authenticated showAll />)
+    expect(screen.getByRole('heading', { name: /Todas as páginas/ })).toBeInTheDocument()
+    for (const path of paths) expect(screen.getByText(path)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Ver todas as páginas' })).not.toBeInTheDocument()
+  })
+  it('permite expandir o resumo até a última página sem perder registros', () => {
+    render(<ContentRanking data={rankingData} authenticated />)
+    expect(screen.queryByText('/oria-stay/')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Ver todas as páginas' }))
+    for (const path of paths) expect(screen.getByText(path)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Ver menos' }))
+    expect(screen.queryByText('/oria-stay/')).not.toBeInTheDocument()
   })
 })

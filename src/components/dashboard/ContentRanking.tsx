@@ -8,9 +8,11 @@ import { Info } from '../ui/Info'
 export function ContentRanking({
   data,
   authenticated,
+  showAll = false,
 }: {
   data: Analytics | null
   authenticated: boolean
+  showAll?: boolean
 }) {
   const [tab, setTab] = useState<'pages' | 'sources'>('pages')
   const [expanded, setExpanded] = useState(false)
@@ -20,10 +22,14 @@ export function ContentRanking({
       <div className="panel-heading">
         <div>
           <h2 id="ranking-title">
-            Conteúdos em destaque{' '}
+            {showAll ? 'Todas as páginas' : 'Conteúdos em destaque'}{' '}
             <Info text="Ranking de caminhos registrados no Supabase, ordenado por visualizações confirmadas. Títulos editoriais não estão disponíveis." />
           </h2>
-          <p>O que está atraindo a atenção do seu público</p>
+          <p>
+            {showAll
+              ? 'Páginas com acessos registrados no período selecionado'
+              : 'O que está atraindo a atenção do seu público'}
+          </p>
         </div>
         <FileText className="heading-icon" size={19} aria-hidden="true" />
       </div>
@@ -57,7 +63,7 @@ export function ContentRanking({
             <span>Página</span>
             <span>Visualizações</span>
           </div>
-          {ranking.slice(0, expanded ? undefined : 5).map((page, index) => (
+          {ranking.slice(0, showAll || expanded ? undefined : 5).map((page, index) => (
             <div className="ranking-row" key={page.path}>
               <span className="ranking-position">{String(index + 1).padStart(2, '0')}</span>
               <div className="ranking-content">
@@ -76,7 +82,7 @@ export function ContentRanking({
               </div>
             </div>
           ))}
-          {ranking.length > 5 && (
+          {!showAll && ranking.length > 5 && (
             <button
               type="button"
               className="text-button rank-more"

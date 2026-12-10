@@ -38,6 +38,25 @@ describe('integridade semântica dos indicadores', () => {
     expect(result.totals.perVisitor).toBeNull()
     expect(result.daily).toEqual([])
   })
+  it('inclui todos os caminhos confirmados sem catálogo fixo ou corte no ranking', () => {
+    const paths = [
+      '/',
+      '/politica-de-privacidade/',
+      '/venda-seu-terreno/',
+      '/oria-stay/',
+      '/gloria-delart/',
+      '/pagina-futura-fixture/',
+      '/outra-pagina-fixture/',
+    ]
+    const result = aggregate(
+      paths.map((path, index) => row(String(index), period.start, 'visitor-a', 'session-a', path)),
+      period,
+      metadata,
+    )
+    expect(result.totals.pages).toBe(paths.length)
+    expect(result.ranking.map((page) => page.path).sort()).toEqual([...paths].sort())
+    expect(result.ranking.reduce((sum, page) => sum + page.views, 0)).toBe(result.totals.views)
+  })
   it('não trata histórico insuficiente ou período corrente como comparação válida', () => {
     expect(
       aggregate([], period, { ...metadata, firstAvailable: period.start }).comparisonValid,

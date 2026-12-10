@@ -200,7 +200,13 @@ export function Dashboard({ session, page }: { session: Session | null; page: Pa
             </>
           )}
           <div className={page === 'overview' ? 'bottom-grid' : 'single-section'}>
-            {page !== 'sources' && <ContentRanking data={data} authenticated={authenticated} />}
+            {page !== 'sources' && (
+              <ContentRanking
+                data={data}
+                authenticated={authenticated}
+                showAll={page === 'contents'}
+              />
+            )}
             {page !== 'contents' && <DataAvailability data={data} />}
           </div>
           <div className="data-provenance">
