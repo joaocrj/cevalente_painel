@@ -42,3 +42,10 @@
 - Navegação responsiva, configurações informativas, tabela acessível e revisão de contraste.
 - Testes de cálculos, limites temporais, paginação, segurança, estados e navegação/acessibilidade em desktop e mobile.
 - Documentação técnica e procedimentos de implantação protegida e rollback. Sem escrita no banco ou publicação em produção.
+
+
+## 10/12/2026 — Publicação das dimensões
+
+PR #2 integrado em 1eb6fb6; deploy de produção dpl_BdJqPgPiuL62iGCSgfqd1f3fiWQk Ready/Current. Navegação e três seções homologadas sob sessão real, com confronto SQL e revisão desktop/mobile. Campos novos da amostra identificados como homologação; ausências históricas preservadas. Ver docs/DIMENSIONS.md.
+
+Rechecagem posterior às 17:08–17:10 confirmou entrega atual de HTTP e navegador ao n8n/Supabase. Estado inicial de última ingestão às 12:26 preservado como histórico; causa dos acessos anteriores ausentes não determinada. Sem correção funcional ou de configuração. Documentação final consolidada para commit/push na branch de desenvolvimento.

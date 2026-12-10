@@ -1,6 +1,12 @@
 # Publicação e rollback
 
-## Situação desta entrega
+## Publicação das dimensões — 10/12/2026
+
+O [PR #2](https://github.com/joaocrj/cevalente_painel/pull/2) foi integrado após dois checks aprovados. Commit funcional `75511e0`; merge na main `1eb6fb60dedee28df2c267186ea4ca9fd12e1af1`. Publicação explicitamente autorizada pelo operador em 10/12/2026. Vercel `dpl_BdJqPgPiuL62iGCSgfqd1f3fiWQk`, Ready / Production / Current, concluído às 16:33:35 de Brasília. Alias [cevalente-painel.vercel.app](https://cevalente-painel.vercel.app/) associado ao mesmo commit. Recarga do alias exibiu a navegação nova e o login. Nenhuma proteção foi alterada: Standard Protection / Vercel Authentication conferidos habilitados antes do push. Isso não afirma que o domínio de produção exige SSO Vercel; o login Supabase da aplicação permanece obrigatório.
+
+Build remoto aprovado (`tsc --noEmit && vite build`). Os três avisos correspondem à faixa Node `>=24` e a duas ocorrências do parâmetro npm `cache-dir`; não impediram a compilação. Homologação autenticada do build publicado concluída em 10/12/2026, entre 16:56 e 16:59 de Brasília. Domínios, cinco UTMs, dispositivos e país/região/cidade coincidiram com SELECTs agregados do mesmo período no Supabase. Filtros Hoje, Ontem e Últimos 7 dias, ausências, percentuais, atualização manual e navegação conferidos. Revisão em desktop 1440×900 e celular 390×844: sem overflow da página; rolagem horizontal das campanhas funcional; console sem erros. Viewport restaurada e sessão do operador preservada. Os campos novos disponíveis na amostra pertencem às visitas de homologação já identificadas na base; isso valida persistência e exibição, sem provar tráfego orgânico ou diversidade de dispositivos/localidades. Nenhum dado foi inserido, apagado ou alterado nesta revisão. [Evidência sanitizada](REAL_DATA_VALIDATION.md).
+
+## Registro anterior de preparação
 
 Em 10/12/2026, o painel do projeto `cevalente-painel` mostrou Vercel Authentication habilitada em Standard Protection. A descrição exige login Vercel e membro da equipe; não havia exceções de proteção nem links compartilháveis ativos. O Preview da branch `feature/dashboard-demo` ficou Ready no commit `db90ab4`; requisição sem cookies recebeu HTTP 302 para o fluxo SSO Vercel. A proteção de Preview foi confirmada. O painel informa que `main` atualiza produção. O clone não tem `.vercel` nem CLI `vercel`. Produção exige autorização explícita.
 
