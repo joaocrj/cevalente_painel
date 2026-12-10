@@ -1,5 +1,11 @@
 # Changelog
 
+## Validação da atualização automática em produção — 2026-12-10
+
+- Após recarga e autenticação, a consulta automática foi observada no alias de produção sem clique manual.
+- As telas de origens/UTMs, dispositivos e localização, bem como os indicadores gerais, coincidiram com agregados somente leitura do Supabase real no recorte conferido.
+- Última consulta e última ingestão foram comparadas separadamente. Nenhuma escrita ou alteração de runtime ocorreu nesta validação.
+
 ## Dimensões da audiência — 2026-12-10
 
 - Leitura dos novos campos existentes no Supabase: domínio referenciador, cinco UTMs, dispositivo e geografia aproximada.
