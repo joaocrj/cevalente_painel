@@ -19,3 +19,10 @@ O status informa Atualização automática a cada 60 s com a aba visível. Últi
 Lint, TypeScript, 41 testes Vitest, build e 12 cenários Playwright desktop/mobile aprovados, incluindo a chegada de dados após carga inicial e interrupção ao sair. Auditoria npm sem vulnerabilidades. Testes sintéticos ficam exclusivamente em tests; nenhuma fixture no runtime ou na fonte. Relógio simulado usado apenas nos testes isolados, sem alterar tempo de produção. Consulta manual real aprovada na versão publicada anterior; ciclo automático do novo build ainda não observado sob sessão real. Capturas autenticadas, tokens, credenciais e totais corporativos não versionados. Não se afirma tempo real, completude da coleta ou que a falha anterior de acessos ao site tenha a mesma causa.
 
 Arquivos: src/hooks/useAutoRefresh.ts, src/pages/Dashboard.tsx, tests/auto-refresh.test.tsx e tests/e2e/auto-refresh.spec.ts. Reversão: reverter a correção e reconstruir o painel; botão manual permanece. Nenhum rollback SQL.
+
+
+## Publicação confirmada — PR #3
+
+O [PR #3](https://github.com/joaocrj/cevalente_painel/pull/3) integrou a documentação final ee3e84a e a correção 7ef3d13 na main, merge `93c93de27a1b095e9851f1305d157f6eb65d2884`. Preview e checks aprovados antes do merge. Vercel `dpl_6r2XYsW2h24QndvLxcSddjqvsACy`, Ready / Production / Current conferido, concluído em 10/12/2026 às 17:27:47 de Brasília, build em 9 s. Alias https://cevalente-painel.vercel.app/ respondeu HTTP 200 às 17:29; JS/CSS byte a byte iguais ao build validado (comparação SHA-256). Nova aba exibiu login e navegação corretamente; nenhum dado analítico disponível sem sessão. Headers CSP, nosniff, DENY, Referrer-Policy e Permissions-Policy preservados. URL imutável retornou HTTP 302 para SSO Vercel sem cookies. Nenhuma proteção ou variável de ambiente foi alterada.
+
+41 testes unitários e 12 cenários de navegador aprovados; nenhum teste repetido sem alteração de código na consolidação destes recibos. A leitura automática não é monitoramento contínuo da ingestão; Última consulta e Última ingestão permanecem indicadores distintos.

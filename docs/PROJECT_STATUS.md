@@ -1,12 +1,12 @@
 # Estado do projeto — 10/12/2026
 
-## Atualização automática — correção validada para publicação
+## Atualização automática e documentação final integradas na main
 
 Em 10/12, às 17:18 de Brasília, a aba publicada ainda exibia consulta das 16:58 e ingestão das 12:26. Acionar Atualizar consultou o Supabase com sucesso e exibiu ingestão das 17:14 e indicadores novos. SELECT administrativo independente confirmou o horário da fonte. Causa isolada: não havia timer, listener de foco/visibilidade ou assinatura de atualização no Dashboard; useAnalytics só buscava no início, mudança do período ou revisão manual. Não foi necessário alterar n8n, banco, RLS ou credenciais.
 
 Adicionado useAutoRefresh: consulta após 60 s do fim da anterior enquanto a aba está visível e online; também ao retornar à aba/foco e recuperar conexão. Sem consultas sobrepostas, sem timer na aba oculta, sem sessão ou em Configurações. Botão manual preservado. O mesmo refresh recalcula períodos relativos pela data atual de São Paulo, preservando datas personalizadas. Falhas conservam o aviso e os dados anteriores; não há fonte alternativa. A consulta automática não produz visitas no site.
 
-Lint, TypeScript, 41 testes Vitest, 12 cenários Playwright desktop/mobile, build e auditoria npm (zero vulnerabilidades) aprovados. Documentação final ee3e84a e esta correção seguem na mesma branch para integração autorizada em main. Resultado de publicação será registrado após verificação. [Diagnóstico e contrato](AUTO_REFRESH.md).
+Lint, TypeScript, 41 testes Vitest, 12 cenários Playwright desktop/mobile, build e auditoria npm (zero vulnerabilidades) aprovados. O [PR #3](https://github.com/joaocrj/cevalente_painel/pull/3) integrou a documentação final ee3e84a e a correção 7ef3d13 na main, merge `93c93de27a1b095e9851f1305d157f6eb65d2884`. Preview e checks aprovados antes do merge. Vercel `dpl_6r2XYsW2h24QndvLxcSddjqvsACy`, Ready / Production / Current conferido, concluído em 10/12/2026 às 17:27:47 de Brasília, build em 9 s. Alias https://cevalente-painel.vercel.app/ respondeu HTTP 200 às 17:29; JS/CSS byte a byte iguais ao build validado (comparação SHA-256). Nova aba exibiu login e navegação corretamente; nenhum dado analítico disponível sem sessão. Headers CSP, nosniff, DENY, Referrer-Policy e Permissions-Policy preservados. URL imutável retornou HTTP 302 para SSO Vercel sem cookies. Nenhuma proteção ou variável de ambiente foi alterada. [Diagnóstico e contrato](AUTO_REFRESH.md).
 
 ## Atualização: origens, dispositivos e localização
 
@@ -18,7 +18,7 @@ Lint, TypeScript, 36 testes Vitest, build e 10 testes Playwright desktop/mobile 
 
 Em 10/12, a observação de última ingestão às 12:26 foi confirmada inicialmente. Rechecagem pelo coletor publicado gerou ACK e persistência no Supabase às 17:08:38 (HTTP) e 17:09:34/17:10:05 (navegador). n8n confirmou execuções 103599, 103600 e 103601 Succeeded. Não foi reproduzida interrupção atual; a causa dos acessos anteriores ausentes do operador permanece não confirmada. Nenhuma configuração ou credencial foi alterada. Duas aberturas de diagnóstico identificadas foram preservadas; não são tráfego orgânico e podem mudar as contagens posteriores à validação do painel. Detalhes sanitizados no [relatório da coleta](https://github.com/joaocrj/cevalente_astro/blob/main/.docs/relatorios/2026-12-10-rechecagem-receptor.md).
 
-Documentação final consolidada para commit/push na branch codex/dashboard-dimensions, atualizada por fast-forward ao merge main 1eb6fb6. O envio documental dessa branch não é outro merge em main nem novo deploy do painel.
+Registro anterior ao PR #3: a documentação ee3e84a foi primeiro enviada à branch codex/dashboard-dimensions; aquele push não era merge ou novo deploy de produção. A integração posterior e a correção publicada estão registradas no topo.
 
 ## Registros anteriores preservados
 
