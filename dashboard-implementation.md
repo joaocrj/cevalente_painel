@@ -1,11 +1,11 @@
 # Implementação do painel
 
 - [x] Inspecionar repositório e esquema Supabase, RLS, funções, índices e disponibilidade.
-- [ ] Configurar aplicação e documentação técnica contínua.
-- [ ] Integrar login existente e leitura paginada sem acesso a IPs.
-- [ ] Implementar cálculos, filtros de São Paulo e estados explícitos.
-- [ ] Construir visão geral responsiva, gráficos e ranking real.
-- [ ] Validar tipos, lint, cálculos, build, segurança e renderização.
+- [x] Configurar aplicação e documentação técnica contínua.
+- [x] Integrar login existente e leitura paginada sem acesso a IPs.
+- [x] Implementar cálculos, filtros de São Paulo e estados explícitos.
+- [x] Construir visão geral responsiva, gráficos e ranking conectado à consulta real.
+- [x] Validar tipos, lint, cálculos, build, segurança e renderização sem login; homologação autenticada pendente.
 - [ ] Versionar e preparar PR; publicar Preview somente com proteção comprovada.
 
-Bloqueio externo: lista de usuários autorizados vazia. Nenhuma escrita no banco está autorizada. Entregar implementação verificável e documentar a homologação autenticada pendente até liberação.
+Bloqueios externos: usuário confirmou que fará a liberação da conta na lista existente; não alterar permissões. Homologação autenticada pendente. Acesso Vercel e proteção do Preview ainda não disponíveis para verificação. Nenhuma publicação foi realizada.
