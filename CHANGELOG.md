@@ -54,3 +54,5 @@ Rechecagem posterior às 17:08–17:10 confirmou entrega atual de HTTP e navegad
 ## 10/12/2026 — Atualização automática do painel
 
 Corrigida permanência de consulta antiga em abas abertas: leitura automática após 60 s, retorno à aba/foco e reconexão, com pausa na aba oculta e sem sobrepor consultas. Atualizar manual preservado; períodos relativos recalculados. 41 testes unitários, 12 cenários de navegador, lint, tipos, build e auditoria npm aprovados. Nenhuma mudança de banco, acesso ou dependências.
+
+Publicação confirmada pelo PR #3, merge 93c93de, Vercel 6r2XYsW2h Ready/Production às 17:27:47. Documentação ee3e84a integrada à main. HTTP 200 no alias, JS/CSS iguais ao build testado e SSO da URL imutável preservado. Recibos em docs/DEPLOYMENT.md.
