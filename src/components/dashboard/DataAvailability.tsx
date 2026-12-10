@@ -1,42 +1,81 @@
 import { Globe2, Link2, MonitorSmartphone, ShieldCheck } from 'lucide-react'
 import type { Analytics } from '../../types/analytics'
-import { formatDateTime } from '../../utils/dates'
+import { formatDateTime, formatNumber } from '../../utils/dates'
 
-export function DataAvailability({ data }: { data: Analytics | null }) {
+export function DataAvailability({
+  data,
+  loading = false,
+}: {
+  data: Analytics | null
+  loading?: boolean
+}) {
+  const verified = data?.visibility === 'verified'
+  const total = verified ? data.totals.views : 0
+  const indicators = [
+    {
+      icon: Link2,
+      name: 'Origens de tráfego',
+      page: 'sources',
+      known: data?.dimensions.trafficKnown ?? 0,
+    },
+    {
+      icon: MonitorSmartphone,
+      name: 'Dispositivos',
+      page: 'devices',
+      known: data?.dimensions.devices.known ?? 0,
+    },
+    {
+      icon: Globe2,
+      name: 'Localização',
+      page: 'location',
+      known: data?.dimensions.locationKnown ?? 0,
+    },
+  ]
   return (
     <section id="origens" className="panel availability-panel" aria-labelledby="availability-title">
       <div className="panel-heading">
         <div>
           <h2 id="availability-title">Disponibilidade dos dados</h2>
-          <p>Transparência em cada indicador</p>
+          <p>Informações registradas no período</p>
         </div>
         <ShieldCheck size={19} className="heading-icon" aria-hidden="true" />
       </div>
       <div className="availability-list">
-        {[
-          {
-            icon: Link2,
-            name: 'Origens de tráfego',
-            detail: 'Sem referenciadores ou UTMs na fonte',
-          },
-          {
-            icon: MonitorSmartphone,
-            name: 'Dispositivos',
-            detail: 'Sem classificação de dispositivo',
-          },
-          { icon: Globe2, name: 'Localização', detail: 'Sem país, região ou cidade' },
-        ].map(({ icon: Icon, name, detail }) => (
-          <div className="availability-row" key={name}>
-            <span className="availability-icon">
-              <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
-            </span>
-            <div>
-              <h3>{name}</h3>
-              <p>{detail}</p>
+        {indicators.map(({ icon: Icon, name, page, known }) => {
+          const state = !verified
+            ? loading
+              ? 'Consultando'
+              : 'Não verificado'
+            : !total
+              ? 'Sem registros'
+              : !known
+                ? 'Sem informação'
+                : known < total
+                  ? 'Parcial'
+                  : 'Disponível'
+          return (
+            <div className="availability-row" key={page}>
+              <span className="availability-icon">
+                <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
+              </span>
+              <div className="availability-description">
+                <h3>
+                  <a href={`#${page}`}>{name}</a>
+                </h3>
+                <p>
+                  {verified && total > 0
+                    ? `${formatNumber(known)} de ${formatNumber(total)} visualizações com informação`
+                    : verified
+                      ? 'Nenhuma visualização confirmada no período'
+                      : 'Aguardando consulta com acesso confirmado'}
+                </p>
+              </div>
+              <span className={`availability-badge ${verified && known > 0 ? 'available' : ''}`}>
+                {state}
+              </span>
             </div>
-            <span className="unavailable-badge">Indisponível</span>
-          </div>
-        ))}
+          )
+        })}
       </div>
       <div className="source-note">
         <ShieldCheck size={17} aria-hidden="true" />

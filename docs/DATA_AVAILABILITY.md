@@ -6,7 +6,9 @@ Disponíveis: identidade pseudônima de visitante, sessão e visualização; cam
 
 Implementáveis: visualizações com `pageview_received = true`, visitantes e sessões distintos dessas visualizações, razão visualizações/visitante, caminhos distintos, ranking por caminho e séries diárias. Históricos incompletos não sustentam comparação equivalente: o painel sinaliza essa limitação.
 
-Indisponíveis: títulos editoriais (somente `path` existe), referenciadores/canais/UTM (faltam campos de origem), dispositivos (falta classificação confiável), países/regiões/cidades (faltam campos geográficos), curtidas/comentários/cliques/conversões (faltam eventos específicos).
+Atualização de 10/12/2026: a coleta ganhou domínio referenciador, cinco UTMs, tipo/fonte de dispositivo e país/região/cidade/fonte. O painel agora consulta esses campos existentes em pageviews e mostra tabelas e cobertura por período. Valores nulos antigos são preservados; origem ausente não vira tráfego direto, dispositivo ausente não vira computador e geografia não é inferida pelo painel. [Contrato e validação](DIMENSIONS.md).
+
+Continuam indisponíveis: títulos editoriais (somente path existe), curtidas/comentários/cliques/conversões (faltam eventos específicos).
 
 Não utilizar IPs para inferir geografia ou dispositivo. Sem complemento externo. Não existe RPC de agregação ou view analítica; as funções de ingestão existentes não são usadas. A frequência de atualização não é garantida pelo esquema.
 

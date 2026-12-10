@@ -1,5 +1,13 @@
 # Estado do projeto — 10/12/2026
 
+## Atualização: origens, dispositivos e localização
+
+Implementados os novos campos existentes no Supabase, com leitura exclusiva, três rotas de detalhamento e disponibilidade dinâmica por período. Ausentes explícitos, denominador incluindo todo o período e agrupamento contextual de regiões/cidades. Nenhuma escrita ou permissão no banco alterada. Branch codex/dashboard-dimensions, baseada na main c2a344f; o PR anterior #1 já está integrado, e esta mudança será revisada separadamente. Sem merge/publicação de produção nesta tarefa.
+
+Lint, TypeScript, 36 testes Vitest, build e 10 testes Playwright desktop/mobile aprovados, incluindo Axe e rolagem das tabelas. Capturas sintéticas revisadas localmente, fora do Git. Homologação das novas telas sob sessão real ainda pendente; o painel local exige login próprio. [Contrato, exibição, testes e limites](DIMENSIONS.md).
+
+## Registros anteriores preservados
+
 Implementação local pronta para revisão, com login visível desde a primeira tela e fluxo autenticado verificado em desktop e celular. Homologação integral dos indicadores e hospedagem protegida continuam pendentes.
 
 Branch: feature/dashboard-demo. Base anterior à implementação: 96c224b (documentação inicial; remoto originalmente vazio). Último commit relevante de implementação: c6f4fb4. [PR #1 em rascunho](https://github.com/joaocrj/cevalente_painel/pull/1), enviado ao repositório existente, sem merge. Main contém apenas a documentação inicial; aplicação permanece na branch de desenvolvimento.

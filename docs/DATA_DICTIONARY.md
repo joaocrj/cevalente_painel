@@ -32,3 +32,7 @@ Período anterior usa a mesma quantidade de dias civis imediatamente antes. Per�
 - Carregamento inicial autenticado: skeleton; atualização preserva resposta anterior com estado de consulta.
 
 max_visible_ms, first_occurred_at e last_occurred_at existem, mas não são lidos para os indicadores desta versão. Não apresentar tempo médio de engajamento sem definir atribuição temporal e semântica da coleta.
+
+## Dimensões da audiência — 10/12/2026
+
+Domínios são agrupados por referrer_host; campanhas pela combinação completa utm_source/medium/campaign/term/content; dispositivos por device_type. Países usam country, regiões usam region+country e cidades usam city+region+country. A mesma base confirmada do período alimenta todas as tabelas. Cada participação é contagem do grupo / visualizações totais × 100, incluindo os ausentes no denominador. Sem informação é explícito e não significa acesso direto. Coberturas de país, região e cidade independem entre si. Veja [campos, estados e limites](DIMENSIONS.md).

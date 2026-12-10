@@ -34,7 +34,8 @@ export async function loadAnalytics(period: Period, signal: AbortSignal): Promis
   const client = supabase
   const queriedAt = new Date().toISOString()
   const upper = period.end < queriedAt ? period.end : queriedAt
-  const fields = 'pageview_id,visitor_id,session_id,path,page_started_at,pageview_received' as const
+  const fields =
+    'pageview_id,visitor_id,session_id,path,page_started_at,pageview_received,referrer_host,utm_source,utm_medium,utm_campaign,utm_term,utm_content,device_type,device_source,country,region,city,geo_source' as const
   const [first, last, update] = await Promise.all([
     client
       .from('cev_analytics_pageviews')

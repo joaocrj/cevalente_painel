@@ -6,7 +6,7 @@ import { Login } from './pages/Login'
 
 function currentPage(): Page {
   const hash = window.location.hash.slice(1)
-  return ['overview', 'contents', 'sources', 'settings'].includes(hash)
+  return ['overview', 'contents', 'sources', 'devices', 'location', 'settings'].includes(hash)
     ? (hash as Page)
     : 'overview'
 }

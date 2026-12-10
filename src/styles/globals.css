@@ -1882,3 +1882,115 @@ thead th:not(:first-child) {
     scroll-behavior: auto !important;
   }
 }
+
+/* Dimensões da audiência: mesmos filtros e linguagem visual do painel. */
+.dimension-sections {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.dimension-explanation {
+  color: #607087;
+  line-height: 1.7;
+  font-size: 12px;
+  max-width: 80ch;
+}
+.dimension-panel {
+  min-width: 0;
+}
+.dimension-coverage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 23px;
+  color: #607087;
+  font-size: 12px;
+}
+.dimension-table-scroll {
+  margin: 16px 23px;
+  max-height: 440px;
+}
+.dimension-table-scroll:focus-visible {
+  outline: 2px solid #315fc9;
+  outline-offset: 3px;
+}
+.dimension-table-scroll table {
+  font-size: 12px;
+}
+.dimension-table-scroll th,
+.dimension-table-scroll td {
+  padding: 12px 10px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  min-width: 100px;
+}
+.dimension-missing {
+  color: #607087;
+  background: #f6f8fb;
+}
+.dimension-empty {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 36px 24px;
+  color: #607087;
+  line-height: 1.7;
+  text-align: center;
+}
+.availability-description {
+  min-width: 0;
+  flex: 1;
+}
+.availability-description a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.availability-badge {
+  font-size: 10px;
+  color: #607087;
+  background: #f3f5f8;
+  padding: 4px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.availability-badge.available {
+  color: #173864;
+  background: #edf2fc;
+}
+@media (max-width: 600px) {
+  .dimension-coverage {
+    padding-inline: 16px;
+    font-size: 11px;
+  }
+  .dimension-table-scroll {
+    margin-inline: 15px;
+  }
+  .availability-row {
+    flex-wrap: wrap;
+  }
+  .availability-description {
+    flex-basis: calc(100% - 40px);
+  }
+  .availability-badge {
+    margin-left: 29px;
+  }
+}
+
+.dimension-table-scroll td {
+  text-align: left;
+}
+.dimension-table-scroll :is(th, td):nth-last-child(-n + 2) {
+  text-align: right;
+}
+.dimension-scroll-hint {
+  display: none;
+}
+@media (max-width: 600px) {
+  .dimension-scroll-hint {
+    display: block;
+    margin: 12px 16px 0;
+    font-size: 11px;
+    color: #607087;
+  }
+}

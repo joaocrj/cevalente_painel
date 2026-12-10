@@ -1,5 +1,13 @@
 # Changelog
 
+## Dimensões da audiência — 2026-12-10
+
+- Leitura dos novos campos existentes no Supabase: domínio referenciador, cinco UTMs, dispositivo e geografia aproximada.
+- Páginas Origens de tráfego, Dispositivos e Localização com tabelas acessíveis e filtros compartilhados; visão geral com disponibilidade dinâmica.
+- Ausências explícitas e participação sobre todas as visualizações confirmadas do período, sem inferir tráfego direto, computador ou localização.
+- Lint, tipos, 36 testes unitários, build e 10 cenários de navegador desktop/mobile aprovados; dados reais não são versionados.
+
+
 ## Aparência do gráfico — 2026-12-10
 
 - Colunas sobrepostas com azul-claro ao fundo e azul-escuro mais estreito e centralizado à frente, com topos retos e mesma base, conforme referência fornecida.

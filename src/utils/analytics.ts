@@ -1,5 +1,6 @@
 import type { Analytics, Pageview, Period, Totals } from '../types/analytics'
 import { localDate } from './dates'
+import { aggregateDimensions } from './dimensions'
 
 function totals(rows: Pageview[]): Totals {
   const visitors = new Set(rows.map((row) => row.visitor_id)).size
@@ -47,6 +48,7 @@ export function aggregate(
     period.end <= metadata.queriedAt
   return {
     ...metadata,
+    dimensions: aggregateDimensions(current),
     totals: totals(current),
     previous: totals(previous),
     comparisonValid,

@@ -6,6 +6,8 @@ import {
   FileText,
   LayoutDashboard,
   Link2,
+  MonitorSmartphone,
+  Globe2,
   LockKeyhole,
   LogOut,
   Menu,
@@ -16,17 +18,21 @@ import {
 import { useEffect, useRef, useState } from 'react'
 import { configured, supabase } from '../lib/supabase'
 
-export type Page = 'overview' | 'contents' | 'sources' | 'settings'
+export type Page = 'overview' | 'contents' | 'sources' | 'devices' | 'location' | 'settings'
 export const pageTitles: Record<Page, string> = {
   overview: 'Visão geral',
   contents: 'Conteúdos',
   sources: 'Origens de tráfego',
+  devices: 'Dispositivos',
+  location: 'Localização',
   settings: 'Configurações',
 }
 const navigation = [
   { page: 'overview', icon: LayoutDashboard, label: 'Visão geral' },
   { page: 'contents', icon: FileText, label: 'Conteúdos' },
   { page: 'sources', icon: Link2, label: 'Origens de tráfego' },
+  { page: 'devices', icon: MonitorSmartphone, label: 'Dispositivos' },
+  { page: 'location', icon: Globe2, label: 'Localização' },
   { page: 'settings', icon: Settings2, label: 'Configurações' },
 ] as const
 
@@ -122,7 +128,7 @@ export function DashboardLayout({
         </div>
         <span className="nav-caption">PRINCIPAL</span>
         <nav>
-          {navigation.slice(0, 3).map(({ page: key, icon: Icon, label }) => (
+          {navigation.slice(0, -1).map(({ page: key, icon: Icon, label }) => (
             <a
               href={`#${key}`}
               key={key}
