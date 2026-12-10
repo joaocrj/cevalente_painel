@@ -1,6 +1,8 @@
 # Banco de dados
 
-Projeto existente: `eldmecwhpuenhdjyebfy`. Inspecionado em 10/12/2026 por MCP, exclusivamente com SELECT sobre catálogos e agregações. Não houve migrations, ingestão, alterações de schema ou permissões.
+Projeto existente: `eldmecwhpuenhdjyebfy`. Diagnóstico inicial em 10/12/2026 por MCP, exclusivamente com SELECT sobre catálogos e agregações. Não houve migrations, ingestão ou alterações de schema, RLS ou GRANTs.
+
+Em solicitação posterior expressa, criada uma conta pelo cadastro nativo de Auth e inserido somente seu user_id na lista privada existente de leitores. Conta aguarda confirmação por e-mail. Sem inserções em tabelas analíticas ou alteração de funções/rotinas da coleta. Dados pessoais, senha e tokens não são documentados no repositório público.
 
 ## Estruturas existentes
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Atualização de acesso — 2026-12-10
+
+- Mediante solicitação expressa posterior, criada uma conta por Auth nativo e incluída na lista privada de leitores existente.
+- Confirmação de e-mail enviada; ativação pelo titular e homologação autenticada pendentes.
+- Verificada ausência de permissões de escrita analítica e de execução da ingestão para o papel da conta. Coleta, schema, RLS e GRANTs preservados; nenhuma credencial versionada.
+
 ## 0.1.0 — 2026-12-10
 
 - Diagnóstico de leitura do repositório e das estruturas reais Supabase, RLS, permissões, índices e limitações.

@@ -10,4 +10,4 @@ Indisponíveis: títulos editoriais (somente `path` existe), referenciadores/can
 
 Não utilizar IPs para inferir geografia ou dispositivo. Sem complemento externo. Não existe RPC de agregação ou view analítica; as funções de ingestão existentes não são usadas. A frequência de atualização não é garantida pelo esquema.
 
-A lista `cev_analytics_private.cev_analytics_panel_users` estava vazia: liberação por administrador necessária. Resposta vazia sob RLS pode significar falta de acesso. Nenhuma permissão foi alterada.
+A lista `cev_analytics_private.cev_analytics_panel_users` estava vazia na inspeção inicial. Em solicitação posterior de 10/12/2026, uma conta foi criada e incluída nessa lista com autorização expressa. Ativação aguarda confirmação por e-mail. RLS e GRANTs permanecem intactos. Resposta vazia sob RLS ainda pode significar falta de acesso para outras contas.

@@ -7,6 +7,7 @@
 - [x] Construir visão geral responsiva, gráficos e ranking conectado à consulta real.
 - [x] Validar tipos, lint, cálculos, build, segurança e renderização sem login; homologação autenticada pendente.
 - [x] Versionar e preparar PR #1 em rascunho, sem merge.
-- [ ] Homologar login real após liberação pelo administrador; publicar Preview somente com proteção comprovada.
+- [x] Criar conta e incluir na lista de leitores em solicitação posterior expressamente autorizada.
+- [ ] Confirmar e-mail pelo titular e homologar login real; publicar Preview somente com proteção comprovada.
 
-Bloqueios externos: usuário confirmou que fará a liberação da conta na lista existente; não alterar permissões. Homologação autenticada pendente. Acesso Vercel e proteção do Preview ainda não disponíveis para verificação. Nenhuma publicação foi realizada.
+Bloqueios externos: conta criada e autorizada, mas confirmação do e-mail pelo titular permanece pendente. Não alterar RLS, GRANTs ou ingestão. Acesso Vercel e proteção do Preview ainda não disponíveis para verificação. Nenhuma publicação foi realizada.

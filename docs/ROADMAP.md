@@ -2,7 +2,7 @@
 
 Implementado: aplicação React/Vite; conexão segura; login de conta existente; KPIs; histórico de barras e tabela; ranking por caminho; filtros predefinidos e personalizado; atualização manual; navegação; responsividade; tratamento de ausência, restrição e erros; documentação; testes.
 
-Pendências de homologação: administrador liberar conta existente; executar login autorizado; comparar indicadores pelo mesmo recorte no Supabase; validar cancelamento/atualização em rede real; configurar Preview Vercel com proteção verificada; revisão e merge do PR somente após autorização.
+Pendências de homologação: titular confirmar e-mail da conta criada e autorizada em solicitação posterior; executar login; comparar indicadores pelo mesmo recorte no Supabase; validar cancelamento/atualização em rede real; configurar Preview Vercel com proteção verificada; revisão e merge do PR somente após autorização.
 
 Evolução mediante aprovação: RPC analítica de leitura com snapshot; índice temporal conforme plano de execução; política de cobertura da coleta; títulos editoriais; origens/UTM, dispositivos e localização registrados na fonte; relatórios e exportações. Nenhuma estrutura nova ou SQL de alteração foi executada.
 
