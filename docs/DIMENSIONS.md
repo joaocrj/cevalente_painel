@@ -45,3 +45,8 @@ Homologação autenticada do build publicado concluída em 10/12/2026, entre 16:
 ## Reversão
 
 Reverter o commit desta implementação e reconstruir o painel, sem SQL. A coleta e seus novos campos continuam no Supabase e não precisam ser apagados. Não alterar autenticação ou permissões para reverter a interface.
+
+
+## Atualização das consultas
+
+Adicionado useAutoRefresh: consulta após 60 s do fim da anterior enquanto a aba está visível e online; também ao retornar à aba/foco e recuperar conexão. Sem consultas sobrepostas, sem timer na aba oculta, sem sessão ou em Configurações. Botão manual preservado. O mesmo refresh recalcula períodos relativos pela data atual de São Paulo, preservando datas personalizadas. Falhas conservam o aviso e os dados anteriores; não há fonte alternativa. A consulta automática não produz visitas no site. O detalhamento usa o mesmo estado compartilhado da visão geral; não mantém caches próprios. [Contrato de atualização](AUTO_REFRESH.md).

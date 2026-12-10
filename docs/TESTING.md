@@ -1,5 +1,11 @@
 # Testes e homologação
 
+## Atualização automática — 10/12/2026
+
+41 testes Vitest em 7 arquivos e 12 cenários Playwright desktop/mobile aprovados. Cinco casos unitários novos cobrem espera de 60 s após término, ausência de sobreposição, foco/visibilidade deduplicados, aba oculta, offline/online, logout/desmontagem e callback recente sem reiniciar timer. Novo E2E usa relógio e REST/autenticação sintéticos somente no teste: uma linha chega após a carga inicial, aparece na nova consulta automática, entra no detalhe de dispositivos e não há nova leitura após logout. Apenas GET nas consultas analíticas. Lint, TypeScript, build e auditoria npm aprovados.
+
+Em 10/12, às 17:18 de Brasília, a aba publicada ainda exibia consulta das 16:58 e ingestão das 12:26. Acionar Atualizar consultou o Supabase com sucesso e exibiu ingestão das 17:14 e indicadores novos. SELECT administrativo independente confirmou o horário da fonte. Causa isolada: não havia timer, listener de foco/visibilidade ou assinatura de atualização no Dashboard; useAnalytics só buscava no início, mudança do período ou revisão manual. Não foi necessário alterar n8n, banco, RLS ou credenciais. Não foram gravados totais corporativos ou credenciais nos documentos/testes. Atualização manual sob sessão real validada; o ciclo automático do novo build foi validado isoladamente, sem afirmar observação autenticada desse ciclo em produção.
+
 Executar npm ci, npm run typecheck, npm run lint, npm test e npm run build. Playwright: npm run test:e2e (Chrome local instalado; em outro ambiente, instalar o navegador exigido ou ajustar channel). Não usar credenciais de usuário nos testes versionados.
 
 ## Cobertura automatizada

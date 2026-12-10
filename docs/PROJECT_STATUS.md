@@ -1,5 +1,13 @@
 # Estado do projeto — 10/12/2026
 
+## Atualização automática — correção validada para publicação
+
+Em 10/12, às 17:18 de Brasília, a aba publicada ainda exibia consulta das 16:58 e ingestão das 12:26. Acionar Atualizar consultou o Supabase com sucesso e exibiu ingestão das 17:14 e indicadores novos. SELECT administrativo independente confirmou o horário da fonte. Causa isolada: não havia timer, listener de foco/visibilidade ou assinatura de atualização no Dashboard; useAnalytics só buscava no início, mudança do período ou revisão manual. Não foi necessário alterar n8n, banco, RLS ou credenciais.
+
+Adicionado useAutoRefresh: consulta após 60 s do fim da anterior enquanto a aba está visível e online; também ao retornar à aba/foco e recuperar conexão. Sem consultas sobrepostas, sem timer na aba oculta, sem sessão ou em Configurações. Botão manual preservado. O mesmo refresh recalcula períodos relativos pela data atual de São Paulo, preservando datas personalizadas. Falhas conservam o aviso e os dados anteriores; não há fonte alternativa. A consulta automática não produz visitas no site.
+
+Lint, TypeScript, 41 testes Vitest, 12 cenários Playwright desktop/mobile, build e auditoria npm (zero vulnerabilidades) aprovados. Documentação final ee3e84a e esta correção seguem na mesma branch para integração autorizada em main. Resultado de publicação será registrado após verificação. [Diagnóstico e contrato](AUTO_REFRESH.md).
+
 ## Atualização: origens, dispositivos e localização
 
 Implementados os novos campos existentes no Supabase, com leitura exclusiva, três rotas de detalhamento e disponibilidade dinâmica por período. Ausentes explícitos, denominador incluindo todo o período e agrupamento contextual de regiões/cidades. Nenhuma escrita ou permissão no banco alterada. O [PR #2](https://github.com/joaocrj/cevalente_painel/pull/2) foi integrado após dois checks aprovados. Commit funcional `75511e0`; merge na main `1eb6fb60dedee28df2c267186ea4ca9fd12e1af1`. Publicação explicitamente autorizada pelo operador em 10/12/2026. Vercel `dpl_BdJqPgPiuL62iGCSgfqd1f3fiWQk`, Ready / Production / Current, concluído às 16:33:35 de Brasília. Alias [cevalente-painel.vercel.app](https://cevalente-painel.vercel.app/) associado ao mesmo commit. Recarga do alias exibiu a navegação nova e o login. Nenhuma proteção foi alterada: Standard Protection / Vercel Authentication conferidos habilitados antes do push. Isso não afirma que o domínio de produção exige SSO Vercel; o login Supabase da aplicação permanece obrigatório.
