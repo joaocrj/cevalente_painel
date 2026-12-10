@@ -2,7 +2,7 @@
 
 ## Situação desta entrega
 
-Em 10/12/2026, o painel Vercel confirmou que o projeto `cevalente-painel` existe, mas informa que não há deployment de produção e que a branch `main` atualiza produção. A página Deployment Protection carregou apenas o título, sem mostrar o estado das proteções; portanto, a proteção de Preview permanece não verificada. O clone local não tem `.vercel` nem CLI `vercel`. Nenhum deploy foi iniciado. Não criar projeto nem conectar repositório como alternativa automática. Produção exige autorização explícita.
+Em 10/12/2026, o painel do projeto `cevalente-painel` mostrou Vercel Authentication habilitada em Standard Protection. A descrição exige login Vercel e membro da equipe; uma janela privada ao abrir a URL de deployment foi redirecionada para login. Não havia exceções de proteção nem links compartilháveis ativos. A proteção está comprovada; o teste anônimo em um Preview criado pela branch ainda é necessário após o push. O painel informa que `main` atualiza produção. O clone não tem `.vercel` nem CLI `vercel`. Nenhum deployment novo foi iniciado nesta etapa. Produção exige autorização explícita.
 
 ## Preparação do ambiente autorizado
 
