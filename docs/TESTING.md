@@ -39,4 +39,6 @@ Auditoria automática não substitui teste com leitor de tela, rede real, múlti
 
 Resultado: lint, typecheck, 29 testes Vitest, build e 8 cenários Playwright aprovados. Na primeira execução do teste novo, o navegador não conseguia ler Content-Range da resposta sintética; a fixture foi corrigida para expor o cabeçalho CORS. Nenhum controle do cliente foi flexibilizado.
 
+Preparação de deploy em 10/12/2026: `npm run lint`, `npm run typecheck`, `npm test` (29 testes) e `npm run build` passaram. O deploy não foi iniciado: o estado de Deployment Protection no Vercel não pôde ser lido, então a validação de hospedagem protegida segue pendente.
+
 Inspeção real somente por SELECT: constraints limitam a fonte aos cinco caminhos documentados em PROJECT_STATUS; existência de registros confirmados dos dois empreendimentos verificada sem publicar volumes. Não houve confronto numérico completo com SQL nem nova autenticação real nesta revisão. Não se afirma cobertura de páginas fora desses constraints, páginas sem instrumentação ou todos os acessos efetivamente ocorridos no site.

@@ -2,7 +2,7 @@
 
 ## Situação desta entrega
 
-Build local preparado; nenhum deploy iniciado. Não existe configuração local de projeto Vercel nem credencial/CLI Vercel disponível na sessão. A proteção de Preview não pôde ser verificada. Não criar projeto Vercel nem vincular/publicar automaticamente nesta condição. Produção exige autorização explícita.
+Em 10/12/2026, o painel Vercel confirmou que o projeto `cevalente-painel` existe, mas informa que não há deployment de produção e que a branch `main` atualiza produção. A página Deployment Protection carregou apenas o título, sem mostrar o estado das proteções; portanto, a proteção de Preview permanece não verificada. O clone local não tem `.vercel` nem CLI `vercel`. Nenhum deploy foi iniciado. Não criar projeto nem conectar repositório como alternativa automática. Produção exige autorização explícita.
 
 ## Preparação do ambiente autorizado
 
