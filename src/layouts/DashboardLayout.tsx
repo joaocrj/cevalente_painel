@@ -101,7 +101,6 @@ export function DashboardLayout({
             width={350}
             height={72}
           />
-          <span className="brand-description">PAINEL DE ESTATÍSTICAS</span>
         </a>
         <button
           className="mobile-close icon-button"

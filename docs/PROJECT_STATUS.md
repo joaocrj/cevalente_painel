@@ -6,7 +6,7 @@ Branch: feature/dashboard-demo. Base anterior à implementação: 96c224b (docum
 
 Concluído: diagnóstico real de schema/RLS/índices/funções; fundação; cliente de leitura; autenticação nativa; KPIs e agregação; filtros temporais; histórico e ranking; interface responsiva; documentação; configuração Vercel; testes críticos.
 
-Identidade visual atualizada: logo original fornecida em public/logo-valente-br-01.png aplicada no topo da sidebar, preservando transparência, proporção e subtítulo. Renderização verificada em desktop e menu mobile aberto, sem cortes; asset incluído no build. Lint, TypeScript e build aprovados. Nenhuma alteração de autenticação, consultas ou coleta nessa mudança visual.
+Identidade visual atualizada: logo original fornecida em public/logo-valente-br-01.png aplicada no topo da sidebar, preservando transparência e proporção. O subtítulo redundante foi removido e os textos da sidebar foram ampliados para melhorar a leitura em desktop, tablet e menu mobile. Asset incluído no build. Lint, TypeScript, testes e build aprovados. Nenhuma alteração de autenticação, consultas ou coleta nessa mudança visual.
 
 Gráfico ajustado à referência: colunas sobrepostas, azul-claro ao fundo e azul-escuro centralizado com 62% da largura, topos retos e mesma base/escala vertical. Ordem das camadas fixada para preservar a sobreposição após alternar a legenda. Verificação com dados reais em desktop e mobile confirmou alinhamento, proporção, ordem visual, tooltip com ambas as séries e alternância funcional, sem erros JavaScript. Capturas autenticadas de revisão ficam apenas em artifacts ignorado pelo Git; nenhuma métrica foi versionada. Dados, filtros e cálculos não foram alterados.
 
