@@ -8,6 +8,7 @@
 - [x] Validar tipos, lint, cálculos, build, segurança e renderização sem login; homologação autenticada pendente.
 - [x] Versionar e preparar PR #1 em rascunho, sem merge.
 - [x] Criar conta e incluir na lista de leitores em solicitação posterior expressamente autorizada.
-- [ ] Confirmar e-mail pelo titular e homologar login real; publicar Preview somente com proteção comprovada.
+- [x] Confirmar ativação do e-mail e validar login real com leitura mínima sob RLS.
+- [ ] Homologar indicadores e publicar Preview somente com proteção comprovada.
 
-Bloqueios externos: conta criada e autorizada, mas confirmação do e-mail pelo titular permanece pendente. Não alterar RLS, GRANTs ou ingestão. Acesso Vercel e proteção do Preview ainda não disponíveis para verificação. Nenhuma publicação foi realizada.
+Autenticação e leitura reais verificadas. O redirecionamento do e-mail para localhost:3000 não impediu a confirmação; o painel local atende em 127.0.0.1:5173. Não alterar RLS, GRANTs ou ingestão. Acesso Vercel e proteção do Preview ainda não disponíveis para verificação. Nenhuma publicação foi realizada.

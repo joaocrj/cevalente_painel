@@ -2,6 +2,7 @@
 
 ## Atualização de acesso — 2026-12-10
 
+- Confirmada ativação do e-mail e verificados login com senha e leitura mínima de dados sob RLS; sessão de teste encerrada. Redirecionamento recebido para a porta 3000 não corresponde ao endereço local do painel na porta 5173.
 - Mediante solicitação expressa posterior, criada uma conta por Auth nativo e incluída na lista privada de leitores existente.
 - Confirmação de e-mail enviada; ativação pelo titular e homologação autenticada pendentes.
 - Verificada ausência de permissões de escrita analítica e de execução da ingestão para o papel da conta. Coleta, schema, RLS e GRANTs preservados; nenhuma credencial versionada.
