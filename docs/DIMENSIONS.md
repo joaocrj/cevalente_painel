@@ -1,6 +1,6 @@
 # Origens, dispositivos e localização — 10/12/2026
 
-Implementação local em `codex/dashboard-dimensions`, baseada na main `c2a344f`. O PR anterior #1 foi integrado antes desta tarefa; a revisão atual será apresentada em novo PR. Nenhum merge ou publicação em produção faz parte desta implementação.
+O [PR #2](https://github.com/joaocrj/cevalente_painel/pull/2) foi integrado após dois checks aprovados. Commit funcional `75511e0`; merge na main `1eb6fb60dedee28df2c267186ea4ca9fd12e1af1`. Publicação explicitamente autorizada pelo operador em 10/12/2026. Vercel `dpl_BdJqPgPiuL62iGCSgfqd1f3fiWQk`, Ready / Production / Current, concluído às 16:33:35 de Brasília. Alias [cevalente-painel.vercel.app](https://cevalente-painel.vercel.app/) associado ao mesmo commit. Recarga do alias exibiu a navegação nova e o login. Nenhuma proteção foi alterada: Standard Protection / Vercel Authentication conferidos habilitados antes do push. Isso não afirma que o domínio de produção exige SSO Vercel; o login Supabase da aplicação permanece obrigatório.
 
 ## Fonte e leitura
 
@@ -40,8 +40,13 @@ Lint, TypeScript, 36 testes Vitest e build aprovados. Os 10 testes Playwright de
 
 As novas fixtures existem somente nos testes isolados e não foram inseridas no banco nem importadas pelo runtime. Capturas sintéticas revisadas em desktop/mobile ficam em `artifacts/`, ignorado pelo Git. Nenhuma conta, token, métrica ou captura autenticada real foi versionada. Uma repetição do E2E inicialmente não iniciou porque um servidor de revisão próprio estava ativo em outra porta; ele foi encerrado e a suíte passou sem contornar o bloqueio do Vite.
 
-Validação com sessão real das novas telas e confronto com SQL do mesmo período ainda não executados: o painel de revisão requer login próprio, pois sessões são somente em memória. Testes isolados não equivalem a homologação autenticada do novo SELECT sob RLS. Publicação de produção depende de autorização explícita; Preview exige controle de acesso confirmado.
+Homologação autenticada do build publicado concluída em 10/12/2026, entre 16:56 e 16:59 de Brasília. Domínios, cinco UTMs, dispositivos e país/região/cidade coincidiram com SELECTs agregados do mesmo período no Supabase. Filtros Hoje, Ontem e Últimos 7 dias, ausências, percentuais, atualização manual e navegação conferidos. Revisão em desktop 1440×900 e celular 390×844: sem overflow da página; rolagem horizontal das campanhas funcional; console sem erros. Viewport restaurada e sessão do operador preservada. Os campos novos disponíveis na amostra pertencem às visitas de homologação já identificadas na base; isso valida persistência e exibição, sem provar tráfego orgânico ou diversidade de dispositivos/localidades. Nenhum dado foi inserido, apagado ou alterado nesta revisão. [Evidência sanitizada](REAL_DATA_VALIDATION.md). A recarga continua encerrando a sessão por desenho. Nenhum dado administrativo ou sintético substituiu a sessão no runtime.
 
 ## Reversão
 
 Reverter o commit desta implementação e reconstruir o painel, sem SQL. A coleta e seus novos campos continuam no Supabase e não precisam ser apagados. Não alterar autenticação ou permissões para reverter a interface.
+
+
+## Atualização das consultas
+
+Adicionado useAutoRefresh: consulta após 60 s do fim da anterior enquanto a aba está visível e online; também ao retornar à aba/foco e recuperar conexão. Sem consultas sobrepostas, sem timer na aba oculta, sem sessão ou em Configurações. Botão manual preservado. O mesmo refresh recalcula períodos relativos pela data atual de São Paulo, preservando datas personalizadas. Falhas conservam o aviso e os dados anteriores; não há fonte alternativa. A consulta automática não produz visitas no site. O detalhamento usa o mesmo estado compartilhado da visão geral; não mantém caches próprios. [Contrato de atualização](AUTO_REFRESH.md).

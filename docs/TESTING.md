@@ -1,5 +1,11 @@
 # Testes e homologação
 
+## Atualização automática — 10/12/2026
+
+41 testes Vitest em 7 arquivos e 12 cenários Playwright desktop/mobile aprovados. Cinco casos unitários novos cobrem espera de 60 s após término, ausência de sobreposição, foco/visibilidade deduplicados, aba oculta, offline/online, logout/desmontagem e callback recente sem reiniciar timer. Novo E2E usa relógio e REST/autenticação sintéticos somente no teste: uma linha chega após a carga inicial, aparece na nova consulta automática, entra no detalhe de dispositivos e não há nova leitura após logout. Apenas GET nas consultas analíticas. Lint, TypeScript, build e auditoria npm aprovados.
+
+Em 10/12, às 17:18 de Brasília, a aba publicada ainda exibia consulta das 16:58 e ingestão das 12:26. Acionar Atualizar consultou o Supabase com sucesso e exibiu ingestão das 17:14 e indicadores novos. SELECT administrativo independente confirmou o horário da fonte. Causa isolada: não havia timer, listener de foco/visibilidade ou assinatura de atualização no Dashboard; useAnalytics só buscava no início, mudança do período ou revisão manual. Não foi necessário alterar n8n, banco, RLS ou credenciais. Não foram gravados totais corporativos ou credenciais nos documentos/testes. Atualização manual sob sessão real validada; o ciclo automático do novo build foi validado isoladamente, sem afirmar observação autenticada desse ciclo em produção.
+
 Executar npm ci, npm run typecheck, npm run lint, npm test e npm run build. Playwright: npm run test:e2e (Chrome local instalado; em outro ambiente, instalar o navegador exigido ou ajustar channel). Não usar credenciais de usuário nos testes versionados.
 
 ## Cobertura automatizada
@@ -47,4 +53,23 @@ Inspeção real somente por SELECT: constraints limitam a fonte aos cinco caminh
 
 Lint, typecheck, build e 36 testes Vitest passaram. Os 10 cenários Playwright desktop/mobile passaram após a última alteração, com Axe sem violações nos três detalhamentos, ausência de overflow/erros JavaScript e apenas GET analítico. Novo cenário cobre referenciadores, cinco UTMs, classificação, países/regiões/cidades, filtros, dados antigos nulos e rolagem horizontal. Capturas sintéticas em artifacts revisadas e ignoradas pelo Git. Uma repetição inicialmente encontrou o próprio servidor de revisão em outra porta; ele foi encerrado e o E2E repetido sem flexibilizar o bloqueio do Vite.
 
-Os testes de agregação cobrem denominador com ausentes, campos geográficos parciais, campanhas por combinação completa, cidades homônimas, recorte temporal, pageviews não confirmadas, período vazio e objeto sem acesso comprovado. Testes de autenticação, paginação/limite, caminhos e bloqueio de escrita anteriores preservados. Nenhuma fixture entrou na fonte ou no build. Homologação autenticada do novo SELECT e confronto SQL do mesmo período pendentes; não confundir com a validação real anterior da versão sem dimensões. [Entrega](DIMENSIONS.md).
+Os testes de agregação cobrem denominador com ausentes, campos geográficos parciais, campanhas por combinação completa, cidades homônimas, recorte temporal, pageviews não confirmadas, período vazio e objeto sem acesso comprovado. Testes de autenticação, paginação/limite, caminhos e bloqueio de escrita anteriores preservados. Nenhuma fixture entrou na fonte ou no build. Homologação autenticada do novo SELECT e confronto SQL concluídos posteriormente, conforme o registro de validação real abaixo. A validação da versão anterior sem dimensões permanece histórica. [Entrega](DIMENSIONS.md).
+
+
+## Publicação do painel — 10/12/2026
+
+O [PR #2](https://github.com/joaocrj/cevalente_painel/pull/2) foi integrado após dois checks aprovados. Commit funcional `75511e0`; merge na main `1eb6fb60dedee28df2c267186ea4ca9fd12e1af1`. Publicação explicitamente autorizada pelo operador em 10/12/2026. Vercel `dpl_BdJqPgPiuL62iGCSgfqd1f3fiWQk`, Ready / Production / Current, concluído às 16:33:35 de Brasília. Alias [cevalente-painel.vercel.app](https://cevalente-painel.vercel.app/) associado ao mesmo commit. Recarga do alias exibiu a navegação nova e o login. Nenhuma proteção foi alterada: Standard Protection / Vercel Authentication conferidos habilitados antes do push. Isso não afirma que o domínio de produção exige SSO Vercel; o login Supabase da aplicação permanece obrigatório.
+
+Build Vercel aprovado em 10 segundos. A versão nova foi observada no alias após recarga. Após login privado pelo operador, comparação das tabelas com SQL concluída conforme o registro abaixo.
+
+
+## Validação real das dimensões — 10/12/2026
+
+Homologação autenticada do build publicado concluída em 10/12/2026, entre 16:56 e 16:59 de Brasília. Domínios, cinco UTMs, dispositivos e país/região/cidade coincidiram com SELECTs agregados do mesmo período no Supabase. Filtros Hoje, Ontem e Últimos 7 dias, ausências, percentuais, atualização manual e navegação conferidos. Revisão em desktop 1440×900 e celular 390×844: sem overflow da página; rolagem horizontal das campanhas funcional; console sem erros. Viewport restaurada e sessão do operador preservada. Os campos novos disponíveis na amostra pertencem às visitas de homologação já identificadas na base; isso valida persistência e exibição, sem provar tráfego orgânico ou diversidade de dispositivos/localidades. Nenhum dado foi inserido, apagado ou alterado nesta revisão. [Evidência sanitizada](REAL_DATA_VALIDATION.md).
+
+
+## Rechecagem posterior da coleta — 17:08 a 17:10
+
+Em 10/12, a observação de última ingestão às 12:26 foi confirmada inicialmente. Rechecagem pelo coletor publicado gerou ACK e persistência no Supabase às 17:08:38 (HTTP) e 17:09:34/17:10:05 (navegador). n8n confirmou execuções 103599, 103600 e 103601 Succeeded. Não foi reproduzida interrupção atual; a causa dos acessos anteriores ausentes do operador permanece não confirmada. Nenhuma configuração ou credencial foi alterada. Duas aberturas de diagnóstico identificadas foram preservadas; não são tráfego orgânico e podem mudar as contagens posteriores à validação do painel. Detalhes sanitizados no [relatório da coleta](https://github.com/joaocrj/cevalente_astro/blob/main/.docs/relatorios/2026-12-10-rechecagem-receptor.md).
+
+O teste de navegador exigiu aceite de analytics atual na aba de diagnóstico e foi encerrado por rejeição/revogação e fechamento da aba. A escolha desse teste não comprova a preferência nem bloqueios do navegador do operador. Nenhum fallback, dado administrativo ou teste foi incorporado ao runtime do painel. A validação anterior das três seções permanece vinculada ao recorte e aos registros observados entre 16:56 e 16:59.

@@ -33,3 +33,8 @@ npm run preview
 ```
 
 Consulte [arquitetura](docs/ARCHITECTURE.md), [indicadores](docs/DATA_DICTIONARY.md), [publicação e rollback](docs/DEPLOYMENT.md), [testes](docs/TESTING.md) e [estado do projeto](docs/PROJECT_STATUS.md). Publicar somente em Preview protegido após confirmar a proteção; produção exige autorização.
+
+
+Dimensões publicadas pelo PR #2 e [validadas com a base real](docs/REAL_DATA_VALIDATION.md) em 10/12/2026. Contrato em [DIMENSIONS](docs/DIMENSIONS.md).
+
+Painel com [atualização automática das consultas](docs/AUTO_REFRESH.md) enquanto a aba estiver visível, além do botão Atualizar.

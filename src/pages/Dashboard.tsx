@@ -12,6 +12,7 @@ import type { Session } from '@supabase/supabase-js'
 import type { DateRange, PeriodKey } from '../types/analytics'
 import { formatDateTime, getPeriod, rangeLabel, shiftDay, localDate } from '../utils/dates'
 import { useAnalytics } from '../hooks/useAnalytics'
+import { useAutoRefresh } from '../hooks/useAutoRefresh'
 import { KpiCards } from '../components/dashboard/KpiCards'
 import { TrafficChart } from '../components/dashboard/TrafficChart'
 import { ContentRanking } from '../components/dashboard/ContentRanking'
@@ -34,6 +35,11 @@ export function Dashboard({ session, page }: { session: Session | null; page: Pa
   )
   const { data, loading, error, refresh } = useAnalytics(period, session?.user.id ?? null)
   const authenticated = !!session
+  function refreshDashboard() {
+    setSelection((previous) => ({ ...previous, now: new Date() }))
+    refresh()
+  }
+  useAutoRefresh(authenticated && page !== 'settings', loading, refreshDashboard)
   const hasData = data?.visibility === 'verified'
   function movePeriod(direction: -1 | 1) {
     const firstDay = localDate(period.start)
@@ -73,10 +79,7 @@ export function Dashboard({ session, page }: { session: Session | null; page: Pa
                 className="button secondary refresh-button"
                 type="button"
                 disabled={!authenticated || loading}
-                onClick={() => {
-                  setSelection((previous) => ({ ...previous, now: new Date() }))
-                  refresh()
-                }}
+                onClick={refreshDashboard}
               >
                 <RefreshCw size={15} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
                 <span>Atualizar</span>
@@ -99,6 +102,7 @@ export function Dashboard({ session, page }: { session: Session | null; page: Pa
                     ? `Última consulta: ${formatDateTime(data.queriedAt)}`
                     : 'Aguardando consulta autenticada'}
               </span>
+              <span>Atualização automática a cada 60 s com a aba visível.</span>
               {data?.sourceUpdatedAt && (
                 <span className="source-updated">
                   Última ingestão na fonte: {formatDateTime(data.sourceUpdatedAt)}
@@ -144,7 +148,7 @@ export function Dashboard({ session, page }: { session: Session | null; page: Pa
                 className="button secondary"
                 type="button"
                 disabled={loading}
-                onClick={refresh}
+                onClick={refreshDashboard}
               >
                 Tentar novamente
               </button>
