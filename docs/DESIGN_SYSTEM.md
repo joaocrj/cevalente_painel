@@ -4,7 +4,7 @@ Referência: distribuição e proposta das imagens fornecidas. O visual usa nave
 
 Tokens centralizados em src/styles/globals.css, bloco @theme. Azul institucional de interface #173864 (não declarado como cor oficial da marca), ação #315fc9, barras #4879e7 e #1b3b70, fundo #f6f8fb, texto principal #24334a, texto secundário #607087 e borda #e4e9f0. Positivo verde, negativo vermelho, neutro cinza somente quando sustentados pelo cálculo.
 
-Inter local, pesos 400/500/600/700, subconjunto latino. Números tabulares. Títulos principais com tracking discreto; indicadores com destaque próprio. Ritmo de espaços baseado em 4/8/12/16/24/32. Cards com bordas e raios 11–12 px; controles 6–7 px. Sem gradientes decorativos ou imagens desnecessárias. Logotipo oficial não fornecido: identificação tipográfica provisória.
+Inter local, pesos 400/500/600/700, subconjunto latino. Números tabulares. Títulos principais com tracking discreto; indicadores com destaque próprio. Ritmo de espaços baseado em 4/8/12/16/24/32. Cards com bordas e raios 11–12 px; controles 6–7 px. Sem gradientes decorativos ou imagens desnecessárias. Logo fornecida pelo usuário: public/logo-valente-br-01.png (350×72, branca com transparência). Aplicada no topo da sidebar sobre o azul, sem filtros, recortes ou distorção, com alt CE-VALENTE e largura máxima de 174 px. Subtítulo do painel preservado.
 
 Desktop: lateral fixa de 232 px, quatro KPIs, gráfico largo e dois módulos inferiores. Tablet: dois KPIs por linha e módulos empilhados. Até 760 px: menu recolhido e navegação móvel. Até 420 px: controles compactos, texto sem overflow e formulário personalizado contido na viewport. Todas as rotas e funções essenciais permanecem disponíveis.
 

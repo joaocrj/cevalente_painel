@@ -1,5 +1,9 @@
 # Changelog
 
+## Identidade visual — 2026-12-10
+
+- Aplicada a logo branca/transparente fornecida pelo usuário no topo do menu lateral, com proporções originais e texto alternativo; subtítulo do painel preservado.
+
 ## Correção de acesso na interface — 2026-12-10
 
 - Login exibido diretamente ao abrir qualquer rota sem sessão, com e-mail, senha e botão de entrada visíveis na primeira tela em desktop e celular.

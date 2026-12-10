@@ -94,9 +94,13 @@ export function DashboardLayout({
         aria-label="Navegação principal"
       >
         <a href="#overview" className="brand" onClick={() => navigate('overview')}>
-          <span className="brand-name">
-            CE<span>—</span>VALENTE<span className="brand-period">.</span>
-          </span>
+          <img
+            className="brand-logo"
+            src="/logo-valente-br-01.png"
+            alt="CE-VALENTE"
+            width={350}
+            height={72}
+          />
           <span className="brand-description">PAINEL DE ESTATÍSTICAS</span>
         </a>
         <button

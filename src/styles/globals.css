@@ -111,19 +111,11 @@ svg {
   margin: 0 13px 30px;
   color: #fff;
 }
-.brand-name {
+.brand-logo {
   display: block;
-  white-space: nowrap;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.045em;
-}
-.brand-name > span:not(.brand-period) {
-  font-weight: 400;
-  padding: 0 2px;
-}
-.brand-period {
-  color: #82acf4;
+  width: 100%;
+  max-width: 174px;
+  height: auto;
 }
 .brand-description {
   display: block;
@@ -1366,9 +1358,6 @@ thead th:not(:first-child) {
   }
   .main-shell {
     margin-left: 208px;
-  }
-  .brand-name {
-    font-size: 19px;
   }
   .brand-description {
     font-size: 7px;

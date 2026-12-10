@@ -6,6 +6,8 @@ Branch: feature/dashboard-demo. Base anterior à implementação: 96c224b (docum
 
 Concluído: diagnóstico real de schema/RLS/índices/funções; fundação; cliente de leitura; autenticação nativa; KPIs e agregação; filtros temporais; histórico e ranking; interface responsiva; documentação; configuração Vercel; testes críticos.
 
+Identidade visual atualizada: logo original fornecida em public/logo-valente-br-01.png aplicada no topo da sidebar, preservando transparência, proporção e subtítulo. Renderização verificada em desktop e menu mobile aberto, sem cortes; asset incluído no build. Lint, TypeScript e build aprovados. Nenhuma alteração de autenticação, consultas ou coleta nessa mudança visual.
+
 Evidências locais: TypeScript, ESLint e build aprovados; 26 testes Vitest em 5 arquivos e 6 testes Playwright desktop/mobile aprovados, incluindo axe. Capturas de login sem credenciais verificadas em artifacts, não versionadas. Auditoria de dependências anterior sem vulnerabilidades; nenhuma dependência alterada nesta correção.
 
 Correção de acesso: antes, o formulário ficava recolhido na área do gráfico, abaixo da primeira viewport e ausente das demais rotas. Agora App exibe Login em qualquer rota sem sessão, com campos e envio visíveis sem rolagem. Após entrar, monta o dashboard. O cabeçalho tem Entrar, com foco no e-mail. Mensagens de falha de autenticação são específicas.
