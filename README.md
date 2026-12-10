@@ -8,7 +8,7 @@ O repositório remoto estava vazio, com branch padrão `main` e sem commit anter
 
 O projeto Supabase existente contém tabelas de visitantes, sessões, páginas e eventos. RLS permite SELECT apenas para contas autenticadas incluídas na lista privada de autorização. Na inspeção inicial essa lista estava vazia. Nenhuma alteração remota foi realizada.
 
-São implementáveis visualizações, visitantes distintos, sessões com páginas iniciadas no período, páginas por visitante, ranking por caminho e histórico diário. Não existem campos para títulos editoriais, referenciadores, UTMs, dispositivos ou geografia. Consultar [disponibilidade](docs/DATA_AVAILABILITY.md).
+São implementáveis visualizações, visitantes distintos, sessões com páginas iniciadas no período, páginas por visitante, ranking por caminho e histórico diário. No diagnóstico inicial faltavam dimensões de audiência. Após a ampliação da coleta, o painel passou a consultar domínio referenciador, cinco UTMs, tipo de dispositivo e país/região/cidade existentes no Supabase, com cobertura e ausência explícitas. Títulos editoriais continuam indisponíveis. Ver [dimensões e validação](docs/DIMENSIONS.md). Consultar [disponibilidade](docs/DATA_AVAILABILITY.md).
 
 ## Desenvolvimento
 

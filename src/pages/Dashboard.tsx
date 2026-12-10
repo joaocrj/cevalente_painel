@@ -16,6 +16,7 @@ import { KpiCards } from '../components/dashboard/KpiCards'
 import { TrafficChart } from '../components/dashboard/TrafficChart'
 import { ContentRanking } from '../components/dashboard/ContentRanking'
 import { DataAvailability } from '../components/dashboard/DataAvailability'
+import { AudienceDetails } from '../components/dashboard/AudienceDetails'
 import { PeriodFilter } from '../components/dashboard/PeriodFilter'
 import type { Page } from '../layouts/DashboardLayout'
 import { pageTitles } from '../layouts/DashboardLayout'
@@ -200,14 +201,17 @@ export function Dashboard({ session, page }: { session: Session | null; page: Pa
             </>
           )}
           <div className={page === 'overview' ? 'bottom-grid' : 'single-section'}>
-            {page !== 'sources' && (
+            {(page === 'overview' || page === 'contents') && (
               <ContentRanking
                 data={data}
                 authenticated={authenticated}
                 showAll={page === 'contents'}
               />
             )}
-            {page !== 'contents' && <DataAvailability data={data} />}
+            {page === 'overview' && <DataAvailability data={data} loading={loading} />}
+            {(page === 'sources' || page === 'devices' || page === 'location') && (
+              <AudienceDetails data={data} loading={loading} page={page} />
+            )}
           </div>
           <div className="data-provenance">
             <span>

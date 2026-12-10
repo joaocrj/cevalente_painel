@@ -5,6 +5,18 @@ export type Pageview = {
   path: string
   page_started_at: string
   pageview_received: boolean
+  referrer_host: string | null
+  utm_source: string | null
+  utm_medium: string | null
+  utm_campaign: string | null
+  utm_term: string | null
+  utm_content: string | null
+  device_type: string | null
+  device_source: string | null
+  country: string | null
+  region: string | null
+  city: string | null
+  geo_source: string | null
 }
 
 // Subconjunto de leitura, espelhado nas colunas reais inspecionadas.
@@ -62,7 +74,29 @@ export interface RankedPage {
   views: number
   share: number
 }
+export interface DimensionRow {
+  key: string
+  values: string[]
+  views: number
+  share: number
+}
+export interface DimensionBreakdown {
+  known: number
+  missing: number
+  rows: DimensionRow[]
+}
+export interface AudienceDimensions {
+  trafficKnown: number
+  locationKnown: number
+  referrers: DimensionBreakdown
+  campaigns: DimensionBreakdown
+  devices: DimensionBreakdown
+  countries: DimensionBreakdown
+  regions: DimensionBreakdown
+  cities: DimensionBreakdown
+}
 export interface Analytics {
+  dimensions: AudienceDimensions
   totals: Totals
   previous: Totals
   daily: DailyPoint[]

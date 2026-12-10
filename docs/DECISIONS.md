@@ -9,3 +9,5 @@
 - **Comparação conservadora:** períodos abertos, histórico insuficiente e base zero não geram percentuais inventados. Completude histórica da coleta não é garantida.
 - **Controles nativos e componentes pequenos:** select/date/button acessíveis, sem biblioteca de componentes adicional para funcionalidades já atendidas. Tailwind e CSS centralizados, Recharts isolado por lazy import.
 - **Publicação pendente de proteção:** repositório público pode conter código e documentação sanitizados, nunca dados corporativos. Não iniciar Vercel Preview sem acesso e proteção verificáveis.
+
+- **10/12/2026 — Novos campos da coleta:** a indisponibilidade descrita no diagnóstico inicial foi superada pela ampliação autorizada no projeto do site. Ler os campos já existentes, sem migração ou mudança de acesso no painel. Agrupar por visualizações confirmadas, incluir ausentes no denominador, separar localidades homônimas e manter cobertura parcial explícita. [Detalhes](DIMENSIONS.md).

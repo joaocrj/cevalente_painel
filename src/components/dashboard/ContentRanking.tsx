@@ -52,11 +52,13 @@ export function ContentRanking({
         </button>
       </div>
       {tab === 'sources' ? (
-        <EmptyState
-          icon={Link2}
-          title="Origens ainda não disponíveis"
-          description="A fonte atual não registra referenciadores ou canais de tráfego."
-        />
+        <div className="dimension-empty">
+          <Link2 size={22} aria-hidden="true" />
+          <p>Consulte os domínios de origem e as campanhas registrados no período.</p>
+          <a className="text-button" href="#sources">
+            Ver origens de tráfego
+          </a>
+        </div>
       ) : ranking.length > 0 ? (
         <div className="ranking-list">
           <div className="ranking-labels">

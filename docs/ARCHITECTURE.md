@@ -29,3 +29,7 @@ Consultas no carregamento após login, troca de filtro e atualização manual. A
 O serviço lê páginas em lotes de 500 com contagem exata, ordem por data + ID, filtro semiaberto e corte capturado no início. Conta inconsistente, duplicatas, truncamento ou mais de 100.000 linhas são erros, sem totais parciais. Consultas REST independentes não constituem transação: mudanças mantendo a mesma contagem podem não ser detectadas. A solução de produção para isso seria uma RPC agregada com snapshot, mediante autorização específica, nunca executada nesta etapa.
 
 O frontend possui bloqueio adicional de escrita em REST e permite somente duas tabelas analíticas. Essa barreira é proteção contra regressões no cliente; RLS/GRANTs do banco continuam sendo a fronteira de segurança.
+
+## Dimensões — 10/12/2026
+
+O serviço acrescenta os 12 campos da projeção existente de pageviews à mesma leitura paginada. aggregateDimensions recebe apenas as páginas confirmadas do recorte atual e devolve coberturas e agrupamentos puros. AudienceDetails/DimensionTable apresentam as rotas sources, devices e location; DataAvailability resume a cobertura na visão geral. Nenhuma fonte, cache persistente ou chamada de escrita adicional. [Contrato](DIMENSIONS.md).

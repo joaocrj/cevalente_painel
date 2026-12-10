@@ -39,3 +39,7 @@ O serviço lê somente projeções de pageviews e ingested_at de events. As tabe
 Resposta global vazia sob RLS é ambígua: não comprova inexistência de registros nem autorização. O frontend mantém indicadores indisponíveis nesse caso.
 
 Nenhuma mudança de estrutura é necessária para esta versão. Melhorias de agregação, snapshot e índices ficam no roadmap, sem SQL de alteração executado.
+
+## Projeção de dimensões existente — 10/12/2026
+
+O SELECT de pageviews foi ampliado para referrer_host, utm_source, utm_medium, utm_campaign, utm_term, utm_content, device_type, device_source, country, region, city e geo_source. São colunas adicionadas anteriormente pelo projeto da coleta; nenhuma operação de escrita foi executada nesta tarefa do painel. Eventos continuam sendo consultados somente para ingested_at; não são lidos IPs ou dimensions em JSON. Paginação/contagem exata e RLS preservados. [Semântica](DIMENSIONS.md).
