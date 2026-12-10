@@ -1,5 +1,13 @@
 # Atualização das consultas do painel — 10/12/2026
 
+## Validação autenticada em produção com Supabase real — 10/12/2026
+
+Após o operador recarregar a página e autenticar novamente, o alias de produção exibiu a atualização automática sem clique no botão Atualizar. A leitura visível avançou de 17:50 para 17:51 e, em nova conferência, para 17:54 (horário de Brasília). O período permaneceu em Últimos 7 dias. Foram conferidas Visão geral, Origens de tráfego, Dispositivos e Localização; totais, agrupamentos e ausências coincidiram com agregados obtidos por SELECT independente no projeto Supabase real.
+
+A referência foi calculada em public.cev_analytics_pageviews com pageview_received=true, page_started_at a partir de 2026-12-04T03:00:00Z e até o momento da consulta, limitado a 2026-12-11T03:00:00Z. Foram comparados visualizações, visitantes e sessões distintos, cobertura, domínios, combinações integrais das cinco UTMs, categorias de dispositivos e agrupamentos de país/região/cidade. Nenhum valor corporativo foi persistido na documentação.
+
+A interface mostrava última ingestão em 17:49; SELECT max(ingested_at) em public.cev_analytics_events confirmou 2026-12-10T20:49:01.730712Z (17:49:01 em Brasília). A agregação independente foi consultada às 20:53:58Z. A atualização da consulta não criou visita nem nova ingestão; não houve escrita, fixture, alteração de código, banco, permissão, credencial, n8n ou publicação. A amostra contém visitas de homologação previamente identificadas e não prova tráfego orgânico ou completude da coleta. Evidência detalhada sem métricas corporativas em REAL_DATA_VALIDATION.md e no relatório do repositório Astro.
+
 ## Causa comprovada
 
 Em 10/12, às 17:18 de Brasília, a aba publicada ainda exibia consulta das 16:58 e ingestão das 12:26. Acionar Atualizar consultou o Supabase com sucesso e exibiu ingestão das 17:14 e indicadores novos. SELECT administrativo independente confirmou o horário da fonte. Causa isolada: não havia timer, listener de foco/visibilidade ou assinatura de atualização no Dashboard; useAnalytics só buscava no início, mudança do período ou revisão manual. Não foi necessário alterar n8n, banco, RLS ou credenciais.
@@ -16,7 +24,7 @@ O status informa Atualização automática a cada 60 s com a aba visível. Últi
 
 ## Evidências e limites
 
-Lint, TypeScript, 41 testes Vitest, build e 12 cenários Playwright desktop/mobile aprovados, incluindo a chegada de dados após carga inicial e interrupção ao sair. Auditoria npm sem vulnerabilidades. Testes sintéticos ficam exclusivamente em tests; nenhuma fixture no runtime ou na fonte. Relógio simulado usado apenas nos testes isolados, sem alterar tempo de produção. Consulta manual real aprovada na versão publicada anterior; ciclo automático do novo build ainda não observado sob sessão real. Capturas autenticadas, tokens, credenciais e totais corporativos não versionados. Não se afirma tempo real, completude da coleta ou que a falha anterior de acessos ao site tenha a mesma causa.
+Lint, TypeScript, 41 testes Vitest, build e 12 cenários Playwright desktop/mobile aprovados, incluindo a chegada de dados após carga inicial e interrupção ao sair. Auditoria npm sem vulnerabilidades. Testes sintéticos ficam exclusivamente em tests; nenhuma fixture no runtime ou na fonte. Relógio simulado usado apenas nos testes isolados, sem alterar tempo de produção. No registro original, a consulta manual real estava aprovada e o ciclo automático ainda não havia sido observado em sessão real; a validação autenticada posterior em produção consta na seção acima. Capturas autenticadas, tokens, credenciais e totais corporativos não versionados. Não se afirma tempo real, completude da coleta ou que a falha anterior de acessos ao site tenha a mesma causa.
 
 Arquivos: src/hooks/useAutoRefresh.ts, src/pages/Dashboard.tsx, tests/auto-refresh.test.tsx e tests/e2e/auto-refresh.spec.ts. Reversão: reverter a correção e reconstruir o painel; botão manual permanece. Nenhum rollback SQL.
 

@@ -6,7 +6,7 @@ O [PR #3](https://github.com/joaocrj/cevalente_painel/pull/3) integrou a documen
 
 Assets: `/assets/index-CrZOtoAO.js` (SHA-256 `55c06bb39b46b4048df5a7540c5b6f60b9fbd1583f5dc06f437406b96e47bdbb`) e `/assets/index-DeYhuw9o.css` (`3aed1ea4c1ec321cf66dc04dc718265a5bdd13cd2eccfe4eb712152b1235c7f6`). Os três avisos remotos mantêm a faixa Node >=24 e duas ocorrências de npm cache-dir; build aprovado.
 
-Uma aba que já estava aberta continua com o código anterior até recarregar; recarga exige novo login pela sessão somente em memória. O ciclo automático novo foi validado nos testes isolados; não se declara homologação autenticada desse ciclo em produção sem execução. Consulta manual real e dados novos foram confirmados antes do deploy. Não retirar autenticação para concluir verificação.
+Uma aba que já estava aberta continua com o código anterior até recarregar; recarga exige novo login pela sessão somente em memória. Na publicação inicial, o ciclo automático havia sido validado isoladamente e ainda aguardava observação autenticada; essa conferência posterior em produção e o confronto com o Supabase estão registrados em AUTO_REFRESH.md. Consulta manual real e dados novos também foram confirmados antes do deploy. Não retirar autenticação para concluir verificação.
 
 ## Publicação das dimensões — 10/12/2026
 
