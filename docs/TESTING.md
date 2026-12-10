@@ -16,7 +16,7 @@ Fixtures isoladas ficam somente em tests; não são importadas por src, não ent
 
 ## Evidências e limites
 
-Resultados da execução final são registrados em PROJECT_STATUS. Inspeção SQL confirmou integridade das identidades, timestamps e recebimento dos registros disponíveis sem publicar números corporativos. Build/tipos/testes não equivalem à homologação autenticada.
+Execução final: 26 testes Vitest em 5 arquivos e 4 testes Playwright aprovados; TypeScript, ESLint e build aprovados; npm audit sem vulnerabilidades. GET anônimo à tabela recusado com HTTP 401. Resultados e commit registrados em PROJECT_STATUS. Inspeção SQL confirmou integridade das identidades, timestamps e recebimento dos registros disponíveis sem publicar números corporativos. Build/tipos/testes não equivalem à homologação autenticada.
 
 Pendente: login real e confronto dos KPIs da aplicação com SQL do mesmo período, depois de o administrador liberar conta. Não foram usados privilégios administrativos para alimentar o frontend. A lista privada estava vazia na inspeção inicial; o usuário confirmou que fará a liberação.
 
