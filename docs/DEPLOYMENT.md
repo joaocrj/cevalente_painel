@@ -2,7 +2,7 @@
 
 ## Situação desta entrega
 
-Em 10/12/2026, o painel do projeto `cevalente-painel` mostrou Vercel Authentication habilitada em Standard Protection. A descrição exige login Vercel e membro da equipe; uma janela privada ao abrir a URL de deployment foi redirecionada para login. Não havia exceções de proteção nem links compartilháveis ativos. A proteção está comprovada; o teste anônimo em um Preview criado pela branch ainda é necessário após o push. O painel informa que `main` atualiza produção. O clone não tem `.vercel` nem CLI `vercel`. Nenhum deployment novo foi iniciado nesta etapa. Produção exige autorização explícita.
+Em 10/12/2026, o painel do projeto `cevalente-painel` mostrou Vercel Authentication habilitada em Standard Protection. A descrição exige login Vercel e membro da equipe; não havia exceções de proteção nem links compartilháveis ativos. O Preview da branch `feature/dashboard-demo` ficou Ready no commit `db90ab4`; requisição sem cookies recebeu HTTP 302 para o fluxo SSO Vercel. A proteção de Preview foi confirmada. O painel informa que `main` atualiza produção. O clone não tem `.vercel` nem CLI `vercel`. Produção exige autorização explícita.
 
 ## Preparação do ambiente autorizado
 
