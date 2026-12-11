@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { row } from '../fixtures'
 
+test.use({ reducedMotion: 'reduce' })
+
 test('origens, dispositivos e localização usam o período e preservam ausência', async ({
   page,
 }, testInfo) => {
@@ -74,8 +76,34 @@ test('origens, dispositivos e localização usam o período e preservam ausênci
   await page.getByLabel('E-mail', { exact: true }).fill('test@example.invalid')
   await page.getByLabel('Senha', { exact: true }).fill('isolated-test-password')
   await page.getByRole('button', { name: 'Entrar no painel', exact: true }).click()
-  await expect(page.getByText('Parcial', { exact: true })).toHaveCount(3)
-  await expect(page.getByText('2 de 3 visualizações com informação')).toHaveCount(3)
+  await expect(page.getByRole('heading', { name: 'Disponibilidade dos dados' })).toHaveCount(0)
+  for (const title of [
+    'Tipos de dispositivo',
+    'Domínios de origem',
+    'Campanhas UTM',
+    'Países',
+    'Regiões',
+    'Cidades',
+  ])
+    await expect(page.getByRole('heading', { name: title, exact: true })).toHaveCount(1)
+  await expect(page.getByText('2 de 3 com informação')).toHaveCount(6)
+  for (const [first, second] of [
+    ['Domínios de origem', 'Campanhas UTM'],
+    ['Países', 'Regiões'],
+  ]) {
+    const a = await page.getByRole('region', { name: first, exact: true }).boundingBox()
+    const b = await page.getByRole('region', { name: second, exact: true }).boundingBox()
+    expect(a).not.toBeNull()
+    expect(b).not.toBeNull()
+    if (testInfo.project.name === 'desktop') {
+      expect(Math.abs(a!.y - b!.y)).toBeLessThan(2)
+      expect(b!.x).toBeGreaterThan(a!.x + a!.width)
+    } else {
+      expect(b!.y).toBeGreaterThan(a!.y)
+      expect(b!.x).toBe(a!.x)
+    }
+  }
+  const loadsBeforeNavigation = requests.filter((r) => r.includes('/rest/v1/')).length
   for (const [name, heading] of [
     ['Origens de tráfego', 'Domínios de origem'],
     ['Dispositivos', 'Tipos de dispositivo'],
@@ -85,12 +113,27 @@ test('origens, dispositivos e localização usam o período e preservam ausênci
       await page.getByRole('button', { name: 'Abrir menu de navegação' }).click()
     await page.getByRole('navigation').getByRole('link', { name, exact: true }).click()
     await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
+    const section = page.locator(
+      name === 'Origens de tráfego'
+        ? '#sources'
+        : name === 'Dispositivos'
+          ? '#devices'
+          : '#location',
+    )
+    await expect(section).toBeFocused()
+    await expect(page.getByRole('heading', { name: heading, exact: true })).toBeInViewport()
+    await expect(page.locator('.kpi-card')).toHaveCount(4)
+    await expect(page.getByRole('heading', { level: 1, name: 'Visão geral' })).toHaveCount(1)
     if (name === 'Origens de tráfego') {
       await expect(page.getByRole('cell', { name: 'example.invalid', exact: true })).toBeVisible()
       await expect(page.getByRole('cell', { name: 'campanha-teste', exact: true })).toHaveCount(2)
       await expect(page.getByRole('cell', { name: 'peca-teste', exact: true })).toHaveCount(1)
       if (testInfo.project.name === 'mobile') {
-        await expect(page.getByText('Deslize a tabela para ver todas as colunas.')).toBeVisible()
+        await expect(
+          page
+            .getByRole('region', { name: 'Campanhas UTM', exact: true })
+            .getByText('Deslize a tabela para ver todas as colunas.'),
+        ).toBeVisible()
         const table = page.getByRole('region', { name: 'Tabela: Campanhas UTM', exact: true })
         expect(await table.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(
           true,
@@ -120,8 +163,30 @@ test('origens, dispositivos e localização usam o período e preservam ausênci
       fullPage: true,
     })
   }
+  expect(requests.filter((r) => r.includes('/rest/v1/')).length).toBe(loadsBeforeNavigation)
+  if (testInfo.project.name === 'mobile')
+    await page.getByRole('button', { name: 'Abrir menu de navegação' }).click()
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: 'Configurações', exact: true })
+    .click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Configurações' })).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('#location')).toBeFocused()
+  await expect(page.getByRole('heading', { name: 'Países', exact: true })).toBeInViewport()
+  for (const [name, id] of [
+    ['Conteúdos', 'contents'],
+    ['Visão geral', 'overview'],
+    ['Visão geral', 'overview'],
+  ]) {
+    if (testInfo.project.name === 'mobile')
+      await page.getByRole('button', { name: 'Abrir menu de navegação' }).click()
+    await page.getByRole('navigation').getByRole('link', { name, exact: true }).click()
+    await expect(page.locator(`#${id}`)).toBeFocused()
+    await expect(page.locator(`#${id}`)).toBeInViewport()
+  }
   await page.getByLabel('Período de análise').selectOption('yesterday')
-  await expect(page.getByRole('rowheader', { name: 'Sem informação', exact: true })).toHaveCount(3)
+  await expect(page.getByRole('rowheader', { name: 'Sem informação', exact: true })).toHaveCount(6)
   await expect(page.getByRole('cell', { name: 'Cidade de teste', exact: true })).toHaveCount(0)
   expect(errors).toEqual([])
   expect(requests.filter((r) => r.includes('/rest/v1/')).every((r) => r.startsWith('GET '))).toBe(

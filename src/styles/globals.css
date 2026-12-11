@@ -846,7 +846,7 @@ input::placeholder {
 }
 .bottom-grid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 .ranking-tabs {
@@ -1890,6 +1890,7 @@ thead th:not(:first-child) {
   min-width: 0;
 }
 .dimension-explanation {
+  grid-column: 1 / -1;
   color: #607087;
   line-height: 1.7;
   font-size: 12px;
@@ -1897,6 +1898,25 @@ thead th:not(:first-child) {
 }
 .dimension-panel {
   min-width: 0;
+}
+.dashboard-section {
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+.dashboard-section:focus-visible {
+  outline: 2px solid #315fc9;
+  outline-offset: 4px;
+}
+.audience-section {
+  margin-top: 24px;
+}
+.dimension-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .dimension-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .dimension-coverage {
   display: flex;

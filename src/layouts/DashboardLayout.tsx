@@ -132,7 +132,7 @@ export function DashboardLayout({
             <a
               href={`#${key}`}
               key={key}
-              aria-current={page === key ? 'page' : undefined}
+              aria-current={page === key ? 'location' : undefined}
               className={`nav-item ${page === key ? 'active' : ''}`}
               onClick={() => navigate(key)}
             >

@@ -17,21 +17,13 @@ export function AudienceDetails({
   loading: boolean
   page: 'sources' | 'devices' | 'location'
 }) {
-  if (loading && !data)
-    return (
-      <div className="panel dimension-empty" role="status">
-        Consultando informações do período…
-      </div>
-    )
-  if (!data || data.visibility !== 'verified')
-    return (
-      <div className="panel dimension-empty" role="status">
-        As informações serão exibidas após uma consulta com acesso confirmado.
-      </div>
-    )
-  const d = data.dimensions
+  const d = data?.visibility === 'verified' ? data.dimensions : undefined
+  const status =
+    loading && !data
+      ? 'Consultando informações do período…'
+      : 'As informações serão exibidas após uma consulta com acesso confirmado.'
   return (
-    <div className="dimension-sections">
+    <div className={`dimension-sections ${page !== 'devices' ? 'dimension-grid' : ''}`}>
       {page === 'sources' && (
         <>
           <p className="dimension-explanation">
@@ -41,33 +33,40 @@ export function AudienceDetails({
           <DimensionTable
             title="Domínios de origem"
             columns={['Domínio referenciador']}
-            breakdown={d.referrers}
+            breakdown={d?.referrers}
+            status={status}
           />
           <DimensionTable
             title="Campanhas UTM"
             columns={['Origem', 'Mídia', 'Campanha', 'Termo', 'Conteúdo']}
-            breakdown={d.campaigns}
+            breakdown={d?.campaigns}
+            status={status}
           />
         </>
       )}
       {page === 'devices' && (
         <>
+          <DimensionTable
+            title="Tipos de dispositivo"
+            columns={['Dispositivo']}
+            status={status}
+            breakdown={
+              d
+                ? {
+                    ...d.devices,
+                    rows: d.devices.rows.map((row) => ({
+                      ...row,
+                      values: row.values.map((entry) => deviceNames[entry] ?? entry),
+                    })),
+                  }
+                : undefined
+            }
+          />
           <p className="dimension-explanation">
             Classificação pelos sinais declarados pelo navegador, sem armazenar o User-Agent
             completo. A categoria pode ser imprecisa; registros sem classificação não são
             considerados computadores.
           </p>
-          <DimensionTable
-            title="Tipos de dispositivo"
-            columns={['Dispositivo']}
-            breakdown={{
-              ...d.devices,
-              rows: d.devices.rows.map((row) => ({
-                ...row,
-                values: row.values.map((entry) => deviceNames[entry] ?? entry),
-              })),
-            }}
-          />
         </>
       )}
       {page === 'location' && (
@@ -76,16 +75,23 @@ export function AudienceDetails({
             Localização aproximada do IP fornecida pela Cloudflare, sem GPS. País, região e cidade
             podem ter coberturas diferentes. Campos ausentes permanecem sem informação.
           </p>
-          <DimensionTable title="Países" columns={['País (código)']} breakdown={d.countries} />
+          <DimensionTable
+            title="Países"
+            columns={['País (código)']}
+            breakdown={d?.countries}
+            status={status}
+          />
           <DimensionTable
             title="Regiões"
             columns={['Região', 'País (código)']}
-            breakdown={d.regions}
+            breakdown={d?.regions}
+            status={status}
           />
           <DimensionTable
             title="Cidades"
             columns={['Cidade', 'Região', 'País (código)']}
-            breakdown={d.cities}
+            breakdown={d?.cities}
+            status={status}
           />
         </>
       )}

@@ -16,7 +16,6 @@ import { useAutoRefresh } from '../hooks/useAutoRefresh'
 import { KpiCards } from '../components/dashboard/KpiCards'
 import { TrafficChart } from '../components/dashboard/TrafficChart'
 import { ContentRanking } from '../components/dashboard/ContentRanking'
-import { DataAvailability } from '../components/dashboard/DataAvailability'
 import { AudienceDetails } from '../components/dashboard/AudienceDetails'
 import { PeriodFilter } from '../components/dashboard/PeriodFilter'
 import type { Page } from '../layouts/DashboardLayout'
@@ -60,7 +59,7 @@ export function Dashboard({ session, page }: { session: Session | null; page: Pa
     <div className="dashboard-content">
       <div className="page-heading">
         <div>
-          <h1>{pageTitles[page]}</h1>
+          <h1>{pageTitles[page === 'settings' ? 'settings' : 'overview']}</h1>
           <p>
             {page === 'settings'
               ? 'Tudo o que você precisa saber sobre este ambiente.'
@@ -166,57 +165,81 @@ export function Dashboard({ session, page }: { session: Session | null; page: Pa
               </div>
             </div>
           )}
-          {page === 'overview' && (
-            <>
-              <div className="section-heading">
-                <h2>
-                  Resumo do período <span>{rangeLabel(period)}</span>
-                </h2>
-                <div className="period-arrows">
-                  <button
-                    type="button"
-                    className="icon-button"
-                    aria-label="Ir ao período anterior equivalente"
-                    disabled={!canGoBack}
-                    onClick={() => movePeriod(-1)}
-                  >
-                    <ArrowLeft size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    className="icon-button"
-                    aria-label="Ir ao período seguinte equivalente"
-                    disabled={!canGoForward}
-                    onClick={() => movePeriod(1)}
-                  >
-                    <ArrowRight size={16} />
-                  </button>
-                </div>
+          <section
+            id="overview"
+            className="dashboard-section"
+            tabIndex={-1}
+            aria-label="Resumo do período"
+          >
+            <div className="section-heading">
+              <h2>
+                Resumo do período <span>{rangeLabel(period)}</span>
+              </h2>
+              <div className="period-arrows">
+                <button
+                  type="button"
+                  className="icon-button"
+                  aria-label="Ir ao período anterior equivalente"
+                  disabled={!canGoBack}
+                  onClick={() => movePeriod(-1)}
+                >
+                  <ArrowLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="icon-button"
+                  aria-label="Ir ao período seguinte equivalente"
+                  disabled={!canGoForward}
+                  onClick={() => movePeriod(1)}
+                >
+                  <ArrowRight size={16} />
+                </button>
               </div>
-              <KpiCards data={data} loading={loading} authenticated={authenticated} />
-              {data && !data.comparisonValid && (
-                <p className="comparison-note">
-                  <CircleHelp size={13} aria-hidden="true" />
-                  Comparação indisponível: o período está em andamento ou o histórico não oferece
-                  base anterior completa.
-                </p>
-              )}
-              <TrafficChart data={data} loading={loading} authenticated={authenticated} />
-            </>
-          )}
-          <div className={page === 'overview' ? 'bottom-grid' : 'single-section'}>
-            {(page === 'overview' || page === 'contents') && (
-              <ContentRanking
-                data={data}
-                authenticated={authenticated}
-                showAll={page === 'contents'}
-              />
+            </div>
+            <KpiCards data={data} loading={loading} authenticated={authenticated} />
+            {data && !data.comparisonValid && (
+              <p className="comparison-note">
+                <CircleHelp size={13} aria-hidden="true" />
+                Comparação indisponível: o período está em andamento ou o histórico não oferece base
+                anterior completa.
+              </p>
             )}
-            {page === 'overview' && <DataAvailability data={data} loading={loading} />}
-            {(page === 'sources' || page === 'devices' || page === 'location') && (
-              <AudienceDetails data={data} loading={loading} page={page} />
-            )}
+            <TrafficChart data={data} loading={loading} authenticated={authenticated} />
+          </section>
+          <div className="bottom-grid">
+            <section
+              id="contents"
+              className="dashboard-section"
+              tabIndex={-1}
+              aria-label="Conteúdos"
+            >
+              <ContentRanking data={data} authenticated={authenticated} showAll />
+            </section>
+            <section
+              id="devices"
+              className="dashboard-section"
+              tabIndex={-1}
+              aria-label="Dispositivos"
+            >
+              <AudienceDetails data={data} loading={loading} page="devices" />
+            </section>
           </div>
+          <section
+            id="sources"
+            className="dashboard-section audience-section"
+            tabIndex={-1}
+            aria-label="Origens de tráfego"
+          >
+            <AudienceDetails data={data} loading={loading} page="sources" />
+          </section>
+          <section
+            id="location"
+            className="dashboard-section audience-section"
+            tabIndex={-1}
+            aria-label="Localização"
+          >
+            <AudienceDetails data={data} loading={loading} page="location" />
+          </section>
           <div className="data-provenance">
             <span>
               <Database size={14} aria-hidden="true" />

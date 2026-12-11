@@ -1,4 +1,12 @@
-# Estado do projeto — 10/12/2026
+# Estado do projeto — 11/12/2026
+
+## Página principal consolidada — 11/12/2026
+
+Implementação local na branch `feat/overview-sections`: todas as seções analíticas estão na visão geral, compartilhando período e consulta. Tipos de dispositivo substitui Disponibilidade dos dados ao lado da lista completa de páginas. Domínios de origem e Campanhas UTM ficam em duas colunas; Países, Regiões e Cidades seguem grade de duas colunas. Até 1000 px, os módulos são empilhados e tabelas largas preservam rolagem interna.
+
+Menu lateral e hashes existentes direcionam às seções da página principal, com foco acessível, rolagem suave e respeito à redução de movimento. Configurações mantém sua tela; voltar no navegador retorna à seção. Filtro, dados e atualização automática permanecem compartilhados entre os atalhos, sem nova consulta ao navegar entre seções. Os títulos dos boxes permanecem visíveis durante carregamento e acesso não comprovado, sem exibir contagens presumidas.
+
+Validação e limitações em `docs/TESTING.md`. Revisão visual com respostas sintéticas restritas ao Playwright, sem métricas reais em capturas versionadas. Banco, permissões e serviços de leitura não foram alterados. Esta entrega local não foi publicada; a validação autenticada de produção descrita abaixo refere-se à versão anterior. Descrição de PR preparada em `docs/PR_OVERVIEW_SECTIONS.md`.
 
 ## Validação autenticada em produção com Supabase real — 10/12/2026
 

@@ -5,12 +5,14 @@ export function DimensionTable({
   title,
   columns,
   breakdown,
+  status,
 }: {
   title: string
   columns: string[]
-  breakdown: DimensionBreakdown
+  breakdown?: DimensionBreakdown
+  status?: string
 }) {
-  const total = breakdown.known + breakdown.missing
+  const total = breakdown ? breakdown.known + breakdown.missing : 0
   return (
     <section className="panel dimension-panel" aria-label={title}>
       <div className="panel-heading">
@@ -19,7 +21,11 @@ export function DimensionTable({
           <p>Visualizações confirmadas no período selecionado</p>
         </div>
       </div>
-      {total > 0 ? (
+      {!breakdown ? (
+        <p className="dimension-empty" role="status">
+          {status}
+        </p>
+      ) : total > 0 ? (
         <>
           <div className="dimension-coverage">
             <span>
